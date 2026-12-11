@@ -34,6 +34,8 @@
 
 `panorama` 是這個展品所在的環景圖（`name`、`url`）；展品沒有綁定環景圖，或那張環景圖所在的區域已停用時為 `null`。
 
+`view_url` 是這個展品的輕量頁面：可以環視的實景環景、平面圖上標出的位置、介紹，聊天 App 會顯示環景封面的預覽卡。**要給使用者「看實境」「看位置」的連結時，給 `view_url`。**
+
 `floor_plan` 是這個展品在平面圖上的位置，不在任何平面圖上時為 `null`：
 
 | 欄位 | 說明 |
@@ -56,7 +58,8 @@
 | `how_to_view` | 給訪客的檢視方法：拖曳觀看四周、滾輪或雙指縮放、點標誌或右側清單換張、上方選單換區域、點節點看展品 |
 | `areas[].area` | 區域或樓層名稱 |
 | `areas[].panoramas[].name` | 環景圖名稱 |
-| `areas[].panoramas[].url` | 直接開啟這張環景圖的網址（`?scene=`） |
+| `areas[].panoramas[].url` | 在完整展場裡直接開啟這張環景圖的網址（`?scene=`） |
+| `areas[].panoramas[].view_url` | 只有這張環景圖的輕量頁面，附平面圖位置與預覽卡；給人看時用這個 |
 | `areas[].panoramas[].cover_url` | 縮圖 |
 | `areas[].panoramas[].is_default` | 是否為打開展覽時的第一張 |
 | `areas[].panoramas[].exhibit_count` | 綁在這張環景圖的展品數 |

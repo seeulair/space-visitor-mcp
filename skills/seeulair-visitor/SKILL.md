@@ -11,10 +11,10 @@ license: MIT
 3. 先呼叫 `get_exhibition`。從 `introduction` 讀出展期，和今天日期比對；**展覽已經結束時，先告訴使用者**，再問要不要繼續。
 4. 依問題選工具：
    - **攤位與設施**：`list_exhibits`。找特定品牌用 `query` 篩選；列全部時依 `subtitle` 的區域分組、照攤位編號排序。要介紹、照片或連結時再呼叫 `get_exhibit`，回覆附上它的 `url`。
-   - **環景圖**：`list_panoramas`。依區域列出，附上每張的 `url`，並把 `how_to_view` 的檢視方法轉述給使用者。查單一攤位時，`get_exhibit` 的 `panorama` 就是它所在的那張。
+   - **環景圖**：`list_panoramas`。依區域列出，附上每張的 `view_url`（輕量頁面，聊天 App 有預覽卡；想進完整展場再給 `url`），並把 `how_to_view` 的檢視方法轉述給使用者。查單一攤位時，`get_exhibit` 的 `panorama` 就是它所在的那張。
    - **活動**：`list_exhibition_events`。預設只有還沒結束的；使用者問過去的活動才帶 `include_past: true`。時間照原樣以場館時區呈現。
    - **常見問題**：`list_faq_questions` 只有題目，答案交給 `ask_ai_guide`。
-   - **某個攤位在哪裡**：`get_exhibit` 的 `floor_plan`。給使用者 `map_image_url`，說明位置（攤位編號、圖上的左右上下）與 `nearby` 的鄰近攤位；能在圖上標點就標。**不要自己畫地圖，也不要推算資料沒有的步行時間或距離。**
+   - **某個攤位在哪裡**：`get_exhibit` 的 `floor_plan`。給使用者 `view_url`（頁面上有環景與平面圖紅點）或 `map_image_url`，說明位置（攤位編號、圖上的左右上下）與 `nearby` 的鄰近攤位；能在圖上標點就標。**不要自己畫地圖，也不要推算資料沒有的步行時間或距離。**
    - **入口、動線、展方知識庫裡的細節**：`ask_ai_guide`。
 5. `ask_ai_guide` 整個服務共用每分鐘 8 次。一次把相關問題合併成一題問清楚，不要重複問同一題；回「稍後再試」時等一分鐘再問一次，不要連續重試。
 6. **分清楚資料與推測。** 展方資料沒寫的事（開放時間、品牌風格、熱門程度）要明說查不到。依名稱或照片推測時，在回覆裡標明是推測。
