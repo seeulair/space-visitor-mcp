@@ -38,3 +38,11 @@ jobs:
             echo "::error::工具清單和文件不一致。服務端改了工具時，同步更新 README.md、docs/tools.md、skills/。"
             exit 1
           fi
+      - name: /visitor 應宣告沒有授權伺服器
+        run: |
+          servers=$(curl -s --max-time 20 https://lair-space-mcp.seeulair.com/.well-known/oauth-protected-resource/visitor | jq -c '.authorization_servers')
+          echo "authorization_servers: $servers"
+          if [ "$servers" != "[]" ]; then
+            echo "::error::/.well-known/oauth-protected-resource/visitor 應回 authorization_servers: []，實際為 $servers。少了這份，Codex 會跳出展商版登入，見 docs/maintenance.md。"
+            exit 1
+          fi

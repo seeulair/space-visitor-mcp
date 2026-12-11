@@ -12,9 +12,9 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 
 | 工具 | 日期 | 結果 |
 | --- | --- | --- |
-| Claude Code | 2026-12-11 | 可用：六個工具都列得出來，查展覽、列攤位、問 AI 導覽、列活動皆正常 |
+| Claude Code 2.1.341 | 2026-12-11 | 可用：照 README 指令設定後 `claude mcp list` 顯示 Connected；六個工具都列得出來，查展覽、列攤位、問 AI 導覽、列活動皆正常 |
 | Claude（網頁版、桌面版）自訂連接器 | 未實測 | |
-| Codex CLI | 未實測 | |
+| Codex CLI 0.175.0 | 2026-12-11 | 可用：`codex mcp add` 判定為不需認證（Auth 欄顯示 Unsupported）。修正前會跳出 account.seeulair.com 登入，見〈不要讓 endpoint 廣告 OAuth〉。尚未在 Codex 對話裡實際呼叫工具 |
 | ChatGPT Desktop | 未實測 | |
 
 **發布前把「未實測」的列補齊。** 測不過的工具，從 README 拿掉該段，不要改寫成「不支援」。
@@ -47,7 +47,7 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 
 ## endpoint 變更
 
-`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出六個工具。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`。
+`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出六個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`。
 
 ### ⚠️ 不要讓 endpoint 廣告 OAuth
 
@@ -56,11 +56,16 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 | 路徑 | 狀態 |
 | --- | --- |
 | `/.well-known/oauth-protected-resource` | 200（展商版的） |
-| `/.well-known/oauth-protected-resource/visitor` | 404 |
+| `/.well-known/oauth-protected-resource/visitor` | 200，`authorization_servers` 為空（訪客版自己回的） |
 | `/.well-known/oauth-authorization-server` | 404 |
 | `POST /visitor` 不帶認證 | 200，不帶 `WWW-Authenticate` |
 
-**免登入體驗的前提是 `/visitor` 永遠不回 401。** 一旦回 401 或帶上 `WWW-Authenticate`，client 就會去探測 OAuth，並可能撿到網域根目錄那份展商版的設定，跳出訪客用不到的登入流程。不要「為了符合 MCP 規格」去補，也不要在 `/visitor` 前面加任何認證層。
+**免登入體驗靠兩件事：**
+
+1. **`/visitor` 永遠不回 401**，也不帶 `WWW-Authenticate`。不要在 `/visitor` 前面加任何認證層。
+2. **`/.well-known/oauth-protected-resource/visitor` 一定要回 200，而且 `authorization_servers` 為空。** 有些 client（例如 Codex）不等 401，加入時就主動探測 OAuth。這個路徑 404 時，它會退回網域根目錄那份展商版設定，跳出訪客用不到的 account.seeulair.com 登入。2026-12-11 實測過一次，修正後才補上這個路徑（服務端決策 D21；nginx 的 `location = /.well-known/oauth-protected-resource/visitor` 轉給訪客版）。
+
+改 nginx 或搬網域時，兩件事都要重新驗證。
 
 ## 關於 `server.json`
 
