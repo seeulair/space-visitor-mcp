@@ -22,7 +22,7 @@ https://lair-space-mcp.seeulair.com/visitor
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出六個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出六個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
 
 ### Claude Code
 
