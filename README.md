@@ -65,7 +65,7 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 | --- | --- |
 | `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽 |
 | `list_exhibits` | 攤位、展品、場內設施列表，可用關鍵字篩選 |
-| `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址 |
+| `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址，以及它在平面圖上的位置與鄰近攤位 |
 | `list_panoramas` | 360° 環景圖列表，依區域或樓層分組，附直接開啟的網址與檢視方法 |
 | `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
 | `list_faq_questions` | 展方整理的常見問題（只有題目） |

@@ -19,6 +19,10 @@ https://space.seeulair.com/s1nv47c1 這個展在介紹什麼？展期和地點�
 ## 找攤位
 
 ```text
+https://space.seeulair.com/vd19ctiq 的微熱山丘在哪？給我平面圖，標出位置和旁邊有什麼。
+```
+
+```text
 TREE13 的攤位在哪？給我照片和直接開啟攤位的連結。
 ```
 
