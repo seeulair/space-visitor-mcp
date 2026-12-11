@@ -1,6 +1,6 @@
 # 工具詳表
 
-六個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
+七個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
 
 `locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
 
@@ -31,6 +31,24 @@
 ## `get_exhibit(short_id, node_id, locale?)`
 
 單一展品的 `description`、`photos`、`links`、`documents`、`videos`，以及 `url`：直接在虛擬展場開啟這個攤位的網址。`node_id` 來自 `list_exhibits`。
+
+`panorama` 是這個展品所在的環景圖（`name`、`url`）；展品沒有綁定環景圖，或那張環景圖所在的區域已停用時為 `null`。
+
+## `list_panoramas(short_id, locale?)`
+
+360° 環景圖，依區域或樓層分組，順序和展覽網頁相同（停用的區域不列，沒有區域的環景圖併入第一區）。
+
+| 欄位 | 說明 |
+| --- | --- |
+| `how_to_view` | 給訪客的檢視方法：拖曳觀看四周、滾輪或雙指縮放、點標誌或右側清單換張、上方選單換區域、點節點看展品 |
+| `areas[].area` | 區域或樓層名稱 |
+| `areas[].panoramas[].name` | 環景圖名稱 |
+| `areas[].panoramas[].url` | 直接開啟這張環景圖的網址（`?scene=`） |
+| `areas[].panoramas[].cover_url` | 縮圖 |
+| `areas[].panoramas[].is_default` | 是否為打開展覽時的第一張 |
+| `areas[].panoramas[].exhibit_count` | 綁在這張環景圖的展品數 |
+
+環景圖名稱由展方填寫，有些是檔名（例如 `梅庭二.jpg`），照原樣呈現。
 
 ## `list_exhibition_events(short_id, include_past?)`
 

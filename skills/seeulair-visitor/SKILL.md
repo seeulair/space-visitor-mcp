@@ -6,11 +6,12 @@ license: MIT
 
 # 用 Seeulair 訪客 MCP 逛展
 
-1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等六個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
+1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等七個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
 2. 從使用者給的網址取出展覽代碼 `short_id`，也就是網址最後一段。沒有網址或代碼時先問，不要猜。
 3. 先呼叫 `get_exhibition`。從 `introduction` 讀出展期，和今天日期比對；**展覽已經結束時，先告訴使用者**，再問要不要繼續。
 4. 依問題選工具：
    - **攤位與設施**：`list_exhibits`。找特定品牌用 `query` 篩選；列全部時依 `subtitle` 的區域分組、照攤位編號排序。要介紹、照片或連結時再呼叫 `get_exhibit`，回覆附上它的 `url`。
+   - **環景圖**：`list_panoramas`。依區域列出，附上每張的 `url`，並把 `how_to_view` 的檢視方法轉述給使用者。查單一攤位時，`get_exhibit` 的 `panorama` 就是它所在的那張。
    - **活動**：`list_exhibition_events`。預設只有還沒結束的；使用者問過去的活動才帶 `include_past: true`。時間照原樣以場館時區呈現。
    - **常見問題**：`list_faq_questions` 只有題目，答案交給 `ask_ai_guide`。
    - **位置、入口、動線、展方知識庫裡的細節**：`ask_ai_guide`。

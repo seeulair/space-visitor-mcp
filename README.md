@@ -22,7 +22,7 @@ https://lair-space-mcp.seeulair.com/visitor
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出六個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出七個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
 
 ### Claude Code
 
@@ -59,13 +59,14 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 
 ## 2. 能做什麼
 
-接上後你會看到六個**唯讀**工具：
+接上後你會看到七個**唯讀**工具：
 
 | 工具 | 用途 |
 | --- | --- |
 | `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽 |
 | `list_exhibits` | 攤位、展品、場內設施列表，可用關鍵字篩選 |
 | `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址 |
+| `list_panoramas` | 360° 環景圖列表，依區域或樓層分組，附直接開啟的網址與檢視方法 |
 | `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
 | `list_faq_questions` | 展方整理的常見問題（只有題目） |
 | `ask_ai_guide` | 問展覽自己的 AI 導覽，答案來自展方的知識庫 |
@@ -75,8 +76,21 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 - 「https://space.seeulair.com/s1nv47c1 這個展有哪些攤位？」
 - 「TREE13 的攤位在哪？給我連結。」
 - 「我在現場，服務台在哪？」
+- 「這個展有哪些環景圖？怎麼看？」
 
 更多範例 → [範例 Prompt](docs/prompts.md)　｜　工具欄位詳表 → [MCP 工具詳表](docs/tools.md)
+
+### 環景圖怎麼看
+
+AI 會給你直接開啟某張環景圖的網址，用手機或電腦的瀏覽器打開：
+
+| 想做的事 | 電腦 | 手機、平板 |
+| --- | --- | --- |
+| 觀看四周 | 按住滑鼠左鍵拖曳 | 單指滑動 |
+| 拉近、拉遠 | 滾動滑鼠滾輪 | 雙指縮放 |
+| 移動到下一張環景圖 | 點擊畫面中的標誌，或從右側的環景圖清單直接挑一張 | 同左 |
+| 切換區域或樓層 | 畫面上方的下拉選單 | 同左 |
+| 查看展品資訊 | 點擊展品上的節點 | 同左 |
 
 ## 3. 隱私與資料範圍
 
