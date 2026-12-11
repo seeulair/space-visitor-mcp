@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.seeulair/visitor",
+  "title": "Seeulair 訪客 MCP",
+  "description": "Explore exhibitions on Seeulair Space: overviews, booths and exhibits, event schedules, FAQs and each exhibition's own AI guide. Read-only, no account needed.",
+  "version": "1.0.0",
+  "websiteUrl": "https://space.seeulair.com/",
+  "repository": {
+    "url": "https://github.com/seeulair/space-visitor-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lair-space-mcp.seeulair.com/visitor"
+    }
+  ]
+}

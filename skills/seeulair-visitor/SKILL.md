@@ -1,0 +1,19 @@
+---
+name: seeulair-visitor
+description: 用已連線的 Seeulair 訪客 MCP 查 Seeulair Space 上的展覽：展覽概況、攤位位置、活動行程、常見問題，以及排逛展路線。處理展覽代碼、展期核對、攤位篩選與 AI 導覽額度。
+license: MIT
+---
+
+# 用 Seeulair 訪客 MCP 逛展
+
+1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等六個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
+2. 從使用者給的網址取出展覽代碼 `short_id`，也就是網址最後一段。沒有網址或代碼時先問，不要猜。
+3. 先呼叫 `get_exhibition`。從 `introduction` 讀出展期，和今天日期比對；**展覽已經結束時，先告訴使用者**，再問要不要繼續。
+4. 依問題選工具：
+   - **攤位與設施**：`list_exhibits`。找特定品牌用 `query` 篩選；列全部時依 `subtitle` 的區域分組、照攤位編號排序。要介紹、照片或連結時再呼叫 `get_exhibit`，回覆附上它的 `url`。
+   - **活動**：`list_exhibition_events`。預設只有還沒結束的；使用者問過去的活動才帶 `include_past: true`。時間照原樣以場館時區呈現。
+   - **常見問題**：`list_faq_questions` 只有題目，答案交給 `ask_ai_guide`。
+   - **位置、入口、動線、展方知識庫裡的細節**：`ask_ai_guide`。
+5. `ask_ai_guide` 整個服務共用每分鐘 8 次。一次把相關問題合併成一題問清楚，不要重複問同一題；回「稍後再試」時等一分鐘再問一次，不要連續重試。
+6. **分清楚資料與推測。** 展方資料沒寫的事（開放時間、品牌風格、熱門程度）要明說查不到。依名稱或照片推測時，在回覆裡標明是推測。
+7. 排逛展路線時，先用 `ask_ai_guide` 問當天的入口與各區排列，再依位置排出不走回頭路的順序，並把使用者在意的攤位標出來。

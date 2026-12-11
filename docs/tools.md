@@ -1,0 +1,59 @@
+# 工具詳表
+
+六個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
+
+`locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
+
+## `get_exhibition(short_id, locale?)`
+
+展覽概況。
+
+| 欄位 | 說明 |
+| --- | --- |
+| `title` | 展覽名稱 |
+| `introduction` | 展方寫的介紹 |
+| `url` | 展覽網址 |
+| `cover_url` | 封面圖 |
+| `product_count` | 展品／攤位／設施數 |
+| `faq_count` | 常見問題數 |
+| `ai_guide_available` | 有沒有開 AI 導覽 |
+
+**展期與地點不是獨立欄位。** 展方有寫的話會在 `introduction` 裡。
+
+## `list_exhibits(short_id, query?, locale?)`
+
+| 參數 | 必填 | 說明 |
+| --- | --- | --- |
+| `query` | ❌ | 用名稱或副標題篩選，不分大小寫、跨語系比對。留空列出全部 |
+
+每筆回傳 `node_id`、`name`、`subtitle`。`subtitle` 常是攤位編號或位置，例如「H 區｜攤位 H08」。攤位、展品和場內設施（服務台、入口）都在這份清單裡。
+
+## `get_exhibit(short_id, node_id, locale?)`
+
+單一展品的 `description`、`photos`、`links`、`documents`、`videos`，以及 `url`：直接在虛擬展場開啟這個攤位的網址。`node_id` 來自 `list_exhibits`。
+
+## `list_exhibition_events(short_id, include_past?)`
+
+| 參數 | 必填 | 說明 |
+| --- | --- | --- |
+| `include_past` | ❌ | 也回傳已結束的活動。預設 `false` |
+
+依開始時間排序。全天活動給 `start_date` / `end_date`，有時段的給 `start_local` / `end_local`，都是**場館時區**，另附 `timezone` 與 `location`。
+
+## `list_faq_questions(short_id, locale?)`
+
+展方整理的常見問題，**只有題目**。要答案時，把題目交給 `ask_ai_guide`。
+
+## `ask_ai_guide(short_id, question, history?, locale?)`
+
+| 參數 | 必填 | 說明 |
+| --- | --- | --- |
+| `question` | ✅ | 訪客的問題，用訪客自己的語言，最多 4,000 字 |
+| `history` | ❌ | 同一段對話先前的問答，每則 `{"role": "user" \| "assistant", "text": "..."}`，只保留最後 19 則 |
+| `locale` | ❌ | `cited_exhibits` 連結的語系；答案本身跟著提問語言 |
+
+回傳 `answer`、`cited_exhibits`（答案提到的展品，各帶 `node_id` 與直連 `url`）與 `followup_questions`。
+
+### 用量上限（最常踩的坑）
+
+整個服務的所有使用者**共用每分鐘 8 次** AI 導覽額度。超過時回「稍後再試」。**不要重複問同一題**；展品資料答得出來的問題，先用其他工具查。

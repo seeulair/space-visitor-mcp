@@ -1,0 +1,40 @@
+name: endpoint liveness
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: initialize 應回 200（免登入）
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST \
+            https://lair-space-mcp.seeulair.com/visitor \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"liveness","version":"1.0"}}}')
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::預期 200，實際收到 $code。401 代表 /visitor 被加上認證，會讓 client 跑 OAuth 流程，見 docs/maintenance.md。"
+            echo "::error::若 endpoint URL 有變更，需同步更新 README.md、docs/troubleshooting.md、docs/tools.md、server.json。"
+            exit 1
+          fi
+      - name: tools/list 應列出六個工具
+        run: |
+          tools=$(curl -s --max-time 20 -X POST \
+            https://lair-space-mcp.seeulair.com/visitor \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -r '.result.tools[].name' | sort | tr '\n' ' ')
+          echo "$tools"
+          expected="ask_ai_guide get_exhibit get_exhibition list_exhibition_events list_exhibits list_faq_questions "
+          if [ "$tools" != "$expected" ]; then
+            echo "::error::工具清單和文件不一致。服務端改了工具時，同步更新 README.md、docs/tools.md、skills/。"
+            exit 1
+          fi

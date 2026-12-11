@@ -1,0 +1,114 @@
+# Seeulair 訪客 MCP
+
+[![endpoint liveness](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml)
+
+用你自己的 AI 工具查 Seeulair Space 上的展覽：展覽概況、攤位與展品、活動行程、常見問題，也能直接問展覽自己的 AI 導覽。英文名稱為 Seeulair MCP。
+
+> **免費、免登入、全部唯讀。** 不需要帳號、金鑰或 OAuth，接上連接網址就能用。
+>
+> 你只需要一個**展覽網址**，例如 `https://space.seeulair.com/s1nv47c1`。只有已上架的公開展覽查得到；主辦設了驗票或限現場參觀的展覽，在這裡查不到，**那不是這個 MCP 壞掉**。
+
+連接網址：
+
+```text
+https://lair-space-mcp.seeulair.com/visitor
+```
+
+---
+
+## 1. 設定你的 AI 工具
+
+### 請 AI 協助設定
+
+把下面這段貼給你的 AI 工具，再依照指引完成設定。
+
+> 請先閱讀 https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出六個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
+
+### Claude Code
+
+```bash
+claude mcp add --scope user --transport http seeulair https://lair-space-mcp.seeulair.com/visitor
+```
+
+> `--scope user` 是刻意加的 —— 不帶它的話，設定只綁在你**執行指令當下的資料夾**，換個資料夾開 Claude Code 就會 `/mcp` 看不到工具。這是最常見的雷。
+> 已經踩到 → [`docs/troubleshooting.md`](docs/troubleshooting.md) 有一行自檢指令可以查出設定掛在哪。
+
+### Claude（網頁版、桌面版）
+
+**設定** › **連接器** › **新增自訂連接器**，名稱填 `Seeulair`，網址貼上連接網址。不用填任何認證欄位。
+
+### Codex CLI
+
+```bash
+codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
+```
+
+已新增的連線可從 `codex mcp list` 查看。
+
+### ChatGPT Desktop
+
+新增 MCP server 的入口與操作流程看官方說明 → <https://learn.chatgpt.com/docs/extend/mcp>
+
+在「連接到自訂 MCP」畫面把類型切成**可串流 HTTP**，名稱填 `seeulair`，URL 填連接網址。標頭與「持有者權杖環境變數」**都留空**，存檔後重啟。
+
+### 其他工具能不能用？看一個條件
+
+不必查清單，你的工具只要能以 **streamable HTTP** 連線到遠端 MCP server，原則上就能連。這個服務不需要任何 header，所以只要填得進網址就行。
+
+> ⚠️ 各家 client 的 MCP 支援每個月都在變，**我們不維護「支援／不支援」清單** —— 那種清單一定會過期，而過期的清單就是誤導。**你手上那個版本的實際介面才算數。**
+
+## 2. 能做什麼
+
+接上後你會看到六個**唯讀**工具：
+
+| 工具 | 用途 |
+| --- | --- |
+| `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽 |
+| `list_exhibits` | 攤位、展品、場內設施列表，可用關鍵字篩選 |
+| `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址 |
+| `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
+| `list_faq_questions` | 展方整理的常見問題（只有題目） |
+| `ask_ai_guide` | 問展覽自己的 AI 導覽，答案來自展方的知識庫 |
+
+直接這樣問就行：
+
+- 「https://space.seeulair.com/s1nv47c1 這個展有哪些攤位？」
+- 「TREE13 的攤位在哪？給我連結。」
+- 「我在現場，服務台在哪？」
+
+更多範例 → [範例 Prompt](docs/prompts.md)　｜　工具欄位詳表 → [MCP 工具詳表](docs/tools.md)
+
+## 3. 隱私與資料範圍
+
+1. **唯讀** —— 只能查，**不能**報名活動、購票、聯絡展商或改動任何展覽資料。
+2. **只有公開資料** —— 只讀已上架的公開展覽，和你在展覽網頁上看得到的內容相同。不需要、也不收任何個人資料。
+3. **問題會送到兩個地方** —— 問 AI 導覽的問題，會轉給該展覽的 AI 導覽服務產生回答；我們的伺服器不保存提問與回答。查詢結果會進入你自己的 AI 工具，因此也會傳送給該工具的模型供應商（例如 Anthropic、OpenAI、Google）。
+
+## 4. 連不上？
+
+最常見的三個原因：
+
+1. **`/mcp` 看不到工具** —— 多半是 Claude Code 的資料夾 scope 問題，見 [設定你的 AI 工具](#1-設定你的-ai-工具) 的 scope 警告。
+2. **查不到某個展覽** —— 網址打錯、展覽還沒上架，或主辦設了驗票／限現場參觀。
+3. **AI 導覽回「稍後再試」** —— 整個服務共用每分鐘 8 次的 AI 導覽額度，等一分鐘再問；其他工具不受影響。
+
+完整除錯與一行自檢指令 → [疑難排解](docs/troubleshooting.md)
+
+## 5. 用 Skill 協助查詢
+
+完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[逛展 Skill](skills/README.md)。Skill 會引導 AI 從網址取出展覽代碼、先核對展期，再查攤位、活動或問 AI 導覽，並分清楚哪些是展方資料、哪些是推測。
+
+## 6. 問題回報
+
+- 安裝或使用問題 → [開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)
+- 展覽內容有誤（攤位、活動、介紹）→ 請聯絡該展覽的主辦單位，我們不經手展方資料
+- 安全性問題 → 見 [SECURITY.md](SECURITY.md)，**請勿**開公開 issue
+- 其他 Seeulair 產品問題 → [支援中心](https://support.seeulair.com)
+
+本 repo 是官方安裝說明文件，**目前不開放外部 PR** —— 發現錯誤或有建議，請改開 issue，不用先 fork。
+
+## 7. 授權
+
+本 repo 的文件、Agent Skill、`server.json` 與設定範例以 [MIT](LICENSE) 授權 —— 歡迎轉載、翻譯、引用，請保留著作權標示。
+
+本 repo **不含服務端原始碼**。
