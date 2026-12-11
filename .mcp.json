@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seeulair": {
+      "type": "http",
+      "url": "https://lair-space-mcp.seeulair.com/visitor"
+    }
+  }
+}

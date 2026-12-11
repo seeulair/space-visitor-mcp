@@ -1,0 +1,20 @@
+{
+  "name": "seeulair",
+  "interface": {
+    "displayName": "Seeulair"
+  },
+  "plugins": [
+    {
+      "name": "seeulair-visitor",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Lifestyle"
+    }
+  ]
+}

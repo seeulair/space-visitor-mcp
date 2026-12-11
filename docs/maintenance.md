@@ -47,7 +47,7 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 
 ## endpoint 變更
 
-`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出八個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`。
+`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出八個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`、`.mcp.json`。
 
 ### ⚠️ 不要讓 endpoint 廣告 OAuth
 
@@ -66,6 +66,22 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 2. **`/.well-known/oauth-protected-resource/visitor` 一定要回 200，而且 `authorization_servers` 為空。** 有些 client（例如 Codex）不等 401，加入時就主動探測 OAuth。這個路徑 404 時，它會退回網域根目錄那份展商版設定，跳出訪客用不到的 account.seeulair.com 登入。2026-12-11 實測過一次，修正後才補上這個路徑（服務端決策 D21；nginx 的 `location = /.well-known/oauth-protected-resource/visitor` 轉給訪客版）。
 
 改 nginx 或搬網域時，兩件事都要重新驗證。
+
+## 外掛市集
+
+repo 根目錄就是一個外掛，同時是只列這一個外掛的市集：
+
+| 檔案 | 給誰讀 |
+| --- | --- |
+| `.agents/plugins/marketplace.json` | Codex（App 的「新增外掛市集」、`codex plugin marketplace add`） |
+| `.codex-plugin/plugin.json` | Codex 外掛本體：名稱、說明、圖示、範例 prompt、`skills`、`mcpServers` |
+| `.claude-plugin/marketplace.json`、`.claude-plugin/plugin.json` | Claude Code（`/plugin marketplace add`） |
+| `.mcp.json` | 兩邊共用的連線設定，只有 `/visitor` 一個網址，**不要加 `oauth_resource` 或任何 header** |
+| `assets/logo.png` | 外掛圖示，和服務端的 `icon.png` 同一張 |
+
+- endpoint 變更時 `.mcp.json` 也要改（見上一節）。
+- 工具或 Skill 有實質變更時，兩份 `plugin.json` 的 `version` 一起往上加，已安裝的人才會收到更新。
+- 改完用兩個指令自檢：`claude plugin validate .`（`CLAUDE.md` 不會被載入的警告可以忽略，它是給維護者看的），以及在暫時的 `CODEX_HOME` 裡 `codex plugin marketplace add <本機路徑>` 加 `codex plugin add seeulair-visitor@seeulair`，確認 `codex mcp list` 的 Auth 是 `Unsupported`。
 
 ## 關於 `server.json`
 

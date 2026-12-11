@@ -1,0 +1,34 @@
+{
+  "name": "seeulair-visitor",
+  "version": "1.0.0",
+  "description": "Ask about exhibitions on Seeulair Space: exhibits and booths, where they are on the floor plan, 360° panoramas, the narrated VR tour, events and the exhibition's own AI guide. Read-only, no sign-in.",
+  "author": {
+    "name": "Seeulair",
+    "url": "https://seeulair.com"
+  },
+  "homepage": "https://github.com/seeulair/space-visitor-mcp",
+  "repository": "https://github.com/seeulair/space-visitor-mcp",
+  "license": "MIT",
+  "keywords": ["seeulair", "exhibition", "virtual-tour", "panorama", "floor-plan"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Seeulair 訪客",
+    "shortDescription": "查展覽、找攤位、看實景環景、聽 VR 語音導覽",
+    "longDescription": "貼上 Seeulair Space 的展覽網址，就能查攤位與展品、看它在平面圖上的位置、打開 360° 實景環景、聽 VR 語音導覽、查活動行程，或直接問展覽自己的 AI 導覽。全部唯讀，不用登入。",
+    "developerName": "Seeulair",
+    "category": "Lifestyle",
+    "capabilities": ["Read"],
+    "websiteURL": "https://seeulair.com",
+    "privacyPolicyURL": "https://support.seeulair.com/article?subject=6",
+    "termsOfServiceURL": "https://support.seeulair.com/article?subject=7",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "defaultPrompt": [
+      "https://space.seeulair.com/vd19ctiq 的微熱山丘在哪？給我平面圖和實景",
+      "https://space.seeulair.com/vd19ctiq 有語音導覽嗎？給我播放的連結",
+      "https://space.seeulair.com/s1nv47c1 有哪些攤位？幫我挑可愛角色的"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

@@ -45,6 +45,27 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 
 已新增的連線可從 `codex mcp list` 查看。
 
+### 用外掛市集安裝（連線和逛展 Skill 一次裝好）
+
+這個 repo 本身就是外掛市集，市集名稱 `seeulair`，外掛名稱 `seeulair-visitor`。
+
+- **有「新增外掛市集」畫面的 App**：來源填 `https://github.com/seeulair/space-visitor-mcp.git`，Git 參照和稀疏路徑**都留空**，新增後在市集裡安裝 `seeulair-visitor`。
+- **Codex CLI**：
+
+  ```bash
+  codex plugin marketplace add seeulair/space-visitor-mcp
+  codex plugin add seeulair-visitor@seeulair
+  ```
+
+- **Claude Code**：
+
+  ```text
+  /plugin marketplace add seeulair/space-visitor-mcp
+  /plugin install seeulair-visitor@seeulair
+  ```
+
+> 來源請用 HTTPS 網址或 `seeulair/space-visitor-mcp`。`git@github.com:` 開頭的 SSH 網址要你的電腦有 GitHub 金鑰才抓得到。
+
 ### ChatGPT Desktop
 
 新增 MCP server 的入口與操作流程看官方說明 → <https://learn.chatgpt.com/docs/extend/mcp>

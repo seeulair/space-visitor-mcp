@@ -1,0 +1,20 @@
+{
+  "name": "seeulair-visitor",
+  "version": "1.0.0",
+  "description": "Ask about exhibitions on Seeulair Space: exhibits and booths, where they are on the floor plan, 360° panoramas, the narrated VR tour, events and the exhibition's own AI guide. Read-only, no sign-in.",
+  "author": {
+    "name": "Seeulair",
+    "url": "https://seeulair.com"
+  },
+  "homepage": "https://github.com/seeulair/space-visitor-mcp",
+  "repository": "https://github.com/seeulair/space-visitor-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seeulair",
+    "exhibition",
+    "virtual-tour",
+    "panorama",
+    "floor-plan"
+  ],
+  "privacyPolicyUrl": "https://support.seeulair.com/article?subject=6"
+}

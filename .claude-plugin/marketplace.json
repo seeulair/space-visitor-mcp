@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "seeulair",
+  "description": "Seeulair Space visitor tools",
+  "owner": {
+    "name": "Seeulair",
+    "url": "https://github.com/seeulair"
+  },
+  "plugins": [
+    {
+      "name": "seeulair-visitor",
+      "source": "./",
+      "description": "Ask about exhibitions on Seeulair Space: exhibits, floor plan locations, 360° panoramas, the narrated VR tour, events and the exhibition's AI guide. Read-only, no sign-in.",
+      "homepage": "https://github.com/seeulair/space-visitor-mcp",
+      "category": "travel"
+    }
+  ]
+}
