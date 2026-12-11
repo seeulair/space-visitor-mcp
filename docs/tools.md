@@ -46,7 +46,7 @@
 | `map_aspect_ratio` | 底圖寬高比 |
 | `x_percent` / `y_percent` | 位置，以底圖左上角為原點的百分比 |
 | `booth_code` | 攤位編號；只有攤位式平面圖才有 |
-| `nearby` | 最近的 4 個攤位或地點（`name`；攤位式平面圖另有 `booth_code` 與 `node_id`，可直接交給 `get_exhibit`；環景圖釘式另有 `panorama_short_id`），由近到遠 |
+| `nearby` | 最近的 4 個攤位或地點（`name`；攤位式平面圖另有 `booth_code` 與 `node_id`，可直接交給 `get_exhibit`；環景圖釘式另有 `panorama_short_id`，以及那個環景主要展品的 `node_id`，沒有展品時為 `null`），由近到遠 |
 
 `around_here` 是從這個展品所在的環景，下一步可以去哪裡；展品不在環景裡時為 `null`：
 
