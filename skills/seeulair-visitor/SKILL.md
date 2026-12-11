@@ -6,7 +6,7 @@ license: MIT
 
 # 用 Seeulair 訪客 MCP 逛展
 
-1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等七個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
+1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等八個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
 2. 從使用者給的網址取出展覽代碼 `short_id`，也就是網址最後一段。沒有網址或代碼時先問，不要猜。
 3. 先呼叫 `get_exhibition`。從 `introduction` 讀出展期，和今天日期比對；**展覽已經結束時，先告訴使用者**，再問要不要繼續。
 4. 依問題選工具：
@@ -14,6 +14,7 @@ license: MIT
    - **環景圖**：`list_panoramas`。依區域列出，附上每張的 `view_url`（輕量頁面，聊天 App 有預覽卡；想進完整展場再給 `url`），並把 `how_to_view` 的檢視方法轉述給使用者。查單一攤位時，`get_exhibit` 的 `panorama` 就是它所在的那張。
    - **活動**：`list_exhibition_events`。預設只有還沒結束的；使用者問過去的活動才帶 `include_past: true`。時間照原樣以場館時區呈現。
    - **常見問題**：`list_faq_questions` 只有題目，答案交給 `ask_ai_guide`。
+   - **想被帶著逛、想聽導覽**：`get_vr_guide`。給使用者 `tour_url`（手機打開按「開始導覽」，有語音、字幕、鏡頭自動轉）；想從某一段聽就給那段的 `url`。旁白文字可以拿來摘要每段在介紹什麼。
    - **某個攤位在哪裡**：`get_exhibit` 的 `floor_plan`。給使用者 `view_url`（頁面上有環景與平面圖紅點）或 `map_image_url`，說明位置（攤位編號、圖上的左右上下）與 `nearby` 的鄰近攤位；能在圖上標點就標。**不要自己畫地圖，也不要推算資料沒有的步行時間或距離。**
    - **入口、動線、展方知識庫裡的細節**：`ask_ai_guide`。
 5. `ask_ai_guide` 整個服務共用每分鐘 8 次。一次把相關問題合併成一題問清楚，不要重複問同一題；回「稍後再試」時等一分鐘再問一次，不要連續重試。

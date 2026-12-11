@@ -22,7 +22,7 @@ https://lair-space-mcp.seeulair.com/visitor
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出七個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出八個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
 
 ### Claude Code
 
@@ -59,14 +59,15 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 
 ## 2. 能做什麼
 
-接上後你會看到七個**唯讀**工具：
+接上後你會看到八個**唯讀**工具：
 
 | 工具 | 用途 |
 | --- | --- |
-| `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽 |
+| `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽，以及 VR 語音導覽播放頁 |
 | `list_exhibits` | 攤位、展品、場內設施列表，可用關鍵字篩選 |
 | `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址，以及它在平面圖上的位置與鄰近攤位 |
 | `list_panoramas` | 360° 環景圖列表，依區域或樓層分組，附直接開啟的網址與檢視方法 |
+| `get_vr_guide` | VR 語音導覽：每段走過的環景、介紹的攤位、旁白，附可以直接聽的播放頁 |
 | `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
 | `list_faq_questions` | 展方整理的常見問題（只有題目） |
 | `ask_ai_guide` | 問展覽自己的 AI 導覽，答案來自展方的知識庫 |

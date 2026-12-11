@@ -47,7 +47,7 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 
 ## endpoint 變更
 
-`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出七個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`。
+`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出八個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`。
 
 ### ⚠️ 不要讓 endpoint 廣告 OAuth
 

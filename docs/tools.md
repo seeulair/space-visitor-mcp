@@ -1,6 +1,6 @@
 # 工具詳表
 
-七個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
+八個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
 
 `locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
 
@@ -17,6 +17,7 @@
 | `product_count` | 展品／攤位／設施數 |
 | `faq_count` | 常見問題數 |
 | `ai_guide_available` | 有沒有開 AI 導覽 |
+| `tour_url` | VR 語音導覽播放頁；沒有導覽（或展方隱藏導覽）時為 `null` |
 
 **展期與地點不是獨立欄位。** 展方有寫的話會在 `introduction` 裡。
 
@@ -65,6 +66,24 @@
 | `areas[].panoramas[].exhibit_count` | 綁在這張環景圖的展品數 |
 
 環景圖名稱由展方填寫，有些是檔名（例如 `梅庭二.jpg`），照原樣呈現。
+
+## `get_vr_guide(short_id, locale?)`
+
+VR 語音導覽：展方錄好的語音帶著訪客走過一連串環景，分成好幾段。只回傳訪客語言的腳本，沒有就退回英文；展方隱藏導覽時 `tours` 為空。
+
+| 欄位 | 說明 |
+| --- | --- |
+| `tours[].name` | 導覽名稱，可能是空的 |
+| `tours[].tour_url` | 播放頁：按「開始導覽」後有語音、字幕，鏡頭照腳本轉動、換環景，介紹到攤位時跳出攤位卡，每段播完自動接下一段 |
+| `tours[].sections[].section` | 第幾段 |
+| `tours[].sections[].duration_seconds` | 長度（秒） |
+| `tours[].sections[].panoramas` | 這段走過的環景 |
+| `tours[].sections[].exhibits` | 這段介紹的攤位（`node_id`、`name`），可再用 `get_exhibit` 查 |
+| `tours[].sections[].narration` | 旁白文字 |
+| `tours[].sections[].has_audio` | 有沒有語音 |
+| `tours[].sections[].url` | 從這一段開始播的網址 |
+
+攤位的 `get_exhibit` 回傳的 `view_url` 頁面上，也會列出「VR 語音導覽有介紹這個攤位：從第 N 段開始聽」，以及展方為攤位錄的「語音介紹」。
 
 ## `list_exhibition_events(short_id, include_past?)`
 
