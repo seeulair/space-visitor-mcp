@@ -66,6 +66,8 @@ codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
 
 > 來源請用 HTTPS 網址或 `seeulair/space-visitor-mcp`。`git@github.com:` 開頭的 SSH 網址要你的電腦有 GitHub 金鑰才抓得到。
 
+> 外掛帶的連線是給 **Codex 對話**用的。ChatGPT 的一般聊天在雲端執行，碰不到這條連線：用 @ 選了外掛也不會有工具可呼叫，要照上面〈ChatGPT Desktop〉另外加成自訂連接器。
+
 ### ChatGPT Desktop
 
 新增 MCP server 的入口與操作流程看官方說明 → <https://learn.chatgpt.com/docs/extend/mcp>
