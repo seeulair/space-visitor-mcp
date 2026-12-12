@@ -31,6 +31,8 @@
 
 結果在 20 筆以內時，每筆再附 `summary`（介紹的前 100 字）與 `view_url`（輕量頁面）。這樣通常不必逐筆呼叫 `get_exhibit` 就能推薦並附上連結，回覆會快一輪。
 
+關鍵字命中少於 5 筆時，還會補上語意相近的展品，例如搜「特產」可能找到伴手禮店。這些結果標 `related: true`，只是相近、不一定符合，要看 `summary` 自己判斷。所以用使用者的原話搜一次通常就夠了，不必換同義詞重搜。
+
 ## `get_exhibit(short_id, node_id, locale?)`
 
 單一展品的 `description`、`photos`、`links`、`documents`、`videos`，以及 `url`：直接在虛擬展場開啟這個攤位的網址。`node_id` 來自 `list_exhibits`。
