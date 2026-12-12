@@ -10,7 +10,7 @@ license: MIT
 2. 從使用者給的網址取出展覽代碼 `short_id`，也就是網址最後一段。沒有網址或代碼時先問，不要猜。
 3. 先呼叫 `get_exhibition`。從 `introduction` 讀出展期，和今天日期比對；**展覽已經結束時，先告訴使用者**，再問要不要繼續。
 4. 依問題選工具：
-   - **攤位與設施**：`list_exhibits`。找特定品牌或主題用 `query` 篩選，可以放多個詞（例如「伴手禮 第三航廈」）；列全部時依 `where` 或 `subtitle` 的區域分組、照攤位編號排序。結果 20 筆以內會附 `summary` 與 `view_url`，夠用就直接推薦；要完整介紹、照片或連結時再呼叫 `get_exhibit`。
+   - **攤位與設施**：`list_exhibits`。找特定品牌或主題用 `query` 篩選，可以放多個詞（例如「伴手禮 第三航廈」）；列全部超過 50 筆時只會拿到前 50 筆，改用 `narrow_by` 裡的區域詞再搜。使用者傳照片時，用幾個詞描述照片內容（招牌、商品、岩石形狀）再搜，認不出來就照實說。結果 20 筆以內會附 `summary` 與 `view_url`，夠用就直接推薦；要完整介紹、照片或連結時再呼叫 `get_exhibit`。
    - **環景圖**：`list_panoramas`。依區域列出，附上每張的 `view_url`（輕量頁面，聊天 App 有預覽卡；想進完整展場再給 `url`），並把 `how_to_view` 的檢視方法轉述給使用者。查單一攤位時，`get_exhibit` 的 `panorama` 就是它所在的那張。
    - **活動**：`list_exhibition_events`。預設只有還沒結束的；使用者問過去的活動才帶 `include_past: true`。時間照原樣以場館時區呈現。
    - **常見問題**：`list_faq_questions` 只有題目，答案交給 `ask_ai_guide`。
