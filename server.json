@@ -3,7 +3,7 @@
   "name": "com.seeulair/visitor",
   "title": "Seeulair 訪客 MCP",
   "description": "Explore exhibitions on Seeulair Space: overviews, booths and exhibits, event schedules, FAQs and each exhibition's own AI guide. Read-only, no account needed.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://space.seeulair.com/",
   "repository": {
     "url": "https://github.com/seeulair/space-visitor-mcp",
