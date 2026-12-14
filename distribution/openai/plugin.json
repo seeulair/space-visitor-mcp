@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seeulair-visitor",
+  "version": "1.0.0",
+  "description": "Explore public exhibitions on Seeulair Space: find booths and exhibits, view panoramas and floor plans, check events, and ask the exhibition's AI guide.",
+  "author": {
+    "name": "King One Interactive",
+    "url": "https://seeulair.com"
+  },
+  "homepage": "https://space.seeulair.com/",
+  "repository": "https://github.com/seeulair/space-visitor-mcp",
+  "license": "MIT",
+  "keywords": ["seeulair", "exhibitions", "virtual-tour", "panoramas"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/seeulair-visitor/SKILL.md",
+      "interface": {
+        "displayName": "Seeulair",
+        "shortDescription": "Explore exhibitions, booths, panoramas, events, and exhibit guides.",
+        "longDescription": "Use a Seeulair Space exhibition URL to find exhibits and booths, locate them on the floor plan, open 360° panoramas, check event schedules, or ask that exhibition's AI guide.",
+        "developerName": "King One Interactive",
+        "category": "Lifestyle",
+        "capabilities": ["Read"],
+        "websiteURL": "https://space.seeulair.com/",
+        "privacyPolicyURL": "https://support.seeulair.com/article?subject=6",
+        "termsOfServiceURL": "https://support.seeulair.com/article?subject=7",
+        "defaultPrompt": [
+          "What booths are at this exhibition? https://space.seeulair.com/s1nv47c1",
+          "Where can I find a particular exhibit, and can you show me its floor plan location?",
+          "Does this exhibition have events or an audio tour?"
+        ],
+        "brandColor": "#2563EB",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

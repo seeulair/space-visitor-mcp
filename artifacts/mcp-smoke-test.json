@@ -1,0 +1,79 @@
+{
+  "endpoint": "https://lair-space-mcp.seeulair.com/visitor",
+  "readOnly": true,
+  "checks": [
+    {
+      "name": "initialize",
+      "passed": true
+    },
+    {
+      "name": "exactly eight tools listed",
+      "passed": true,
+      "tools": [
+        "ask_ai_guide",
+        "get_exhibit",
+        "get_exhibition",
+        "get_vr_guide",
+        "list_exhibition_events",
+        "list_exhibits",
+        "list_faq_questions",
+        "list_panoramas"
+      ]
+    },
+    {
+      "name": "all tools declare readOnlyHint",
+      "passed": true
+    },
+    {
+      "name": "all eight tools invoked",
+      "passed": true
+    },
+    {
+      "name": "invalid short_id handled clearly",
+      "passed": true
+    }
+  ],
+  "toolCalls": [
+    {
+      "name": "ask_ai_guide",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "get_exhibit",
+      "passed": true,
+      "isError": true
+    },
+    {
+      "name": "get_exhibition",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "get_vr_guide",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "list_exhibition_events",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "list_exhibits",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "list_faq_questions",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "list_panoramas",
+      "passed": true,
+      "isError": false
+    }
+  ],
+  "passed": true
+}
