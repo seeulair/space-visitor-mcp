@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "plugin.json official schema",
+      "passed": true,
+      "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    },
+    {
+      "check": "mcp.json official schema",
+      "passed": true,
+      "schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+    },
+    {
+      "check": "plugin ID",
+      "passed": true
+    },
+    {
+      "check": "display name",
+      "passed": true
+    },
+    {
+      "check": "developer name",
+      "passed": true
+    },
+    {
+      "check": "logo path",
+      "passed": true
+    },
+    {
+      "check": "privacy policy URL",
+      "passed": true
+    },
+    {
+      "check": "terms URL",
+      "passed": true
+    },
+    {
+      "check": "endpoint",
+      "passed": true
+    },
+    {
+      "check": "authentication",
+      "passed": true
+    },
+    {
+      "check": "auth extension shape",
+      "passed": true
+    },
+    {
+      "check": "OpenAI metadata",
+      "passed": true
+    }
+  ],
+  "schemaNote": "Official mcp.schema.json 1.0.0 omits documented extensions.com.openai.auth; portable core validated against schema and extension checked separately against OpenAI submission contract."
+}

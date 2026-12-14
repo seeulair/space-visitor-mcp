@@ -1,0 +1,52 @@
+name: OpenAI plugin package
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'distribution/openai/**'
+      - 'scripts/**'
+      - 'docs/openai-review.md'
+      - 'README.md'
+      - '.github/workflows/openai-plugin-submission.yml'
+  push:
+    branches: [feature/openai-plugin-submission]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch official Agent Plugins schemas
+        run: |
+          mkdir -p schemas
+          curl -fsSL https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o schemas/plugin.schema.json
+          curl -fsSL https://agent-plugins.org/schemas/1.0.0/mcp.schema.json -o schemas/mcp.schema.json
+      - name: Install JSON Schema validator
+        run: python -m pip install jsonschema
+      - name: Validate package JSON against official schemas
+        run: python scripts/validate_openai_package.py --package-root distribution/openai --schema-dir schemas --report artifacts/openai-validation-report.json
+      - name: Smoke test all MCP tools
+        run: python scripts/mcp_smoke_test.py --report artifacts/mcp-smoke-test.json
+      - name: Build ZIP package
+        run: |
+          mkdir -p artifacts
+          cd distribution/openai
+          zip -qr ../../artifacts/seeulair-visitor-openai.zip plugin.json mcp.json assets skills
+      - name: Upload ZIP and test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openai-plugin-submission
+          path: |
+            artifacts/seeulair-visitor-openai.zip
+            artifacts/mcp-smoke-test.json
+            artifacts/openai-validation-report.json
+          if-no-files-found: warn
