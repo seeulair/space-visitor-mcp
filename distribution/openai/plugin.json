@@ -13,6 +13,9 @@
   "keywords": ["seeulair", "exhibitions", "virtual-tour", "panoramas"],
   "extensions": {
     "com.openai": {
+      "review": {
+        "demo_recording_url": "https://drive.google.com/file/d/1G6s1yDgzil7mwtYtiTalNdiLkyPCrKQA/view?usp=drivesdk"
+      },
       "onboardingSkill": "./skills/seeulair-visitor/SKILL.md",
       "interface": {
         "displayName": "Seeulair",
