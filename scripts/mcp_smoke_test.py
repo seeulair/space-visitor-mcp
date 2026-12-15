@@ -7,7 +7,7 @@ import sys
 import urllib.error
 import urllib.request
 
-URL = "https://lair-space-mcp.seeulair.com/visitor"
+URL = "https://visit.seeulair.com/mcp"
 EXPECTED = {
     "get_exhibition": {"short_id": "s1nv47c1"},
     "list_exhibits": {"short_id": "s1nv47c1", "query": ""},

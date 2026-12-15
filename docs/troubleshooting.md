@@ -4,7 +4,7 @@
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" -X POST \
-  https://lair-space-mcp.seeulair.com/visitor \
+  https://visit.seeulair.com/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
@@ -40,7 +40,7 @@ PY
 
 這個服務不需要登入。看到 OAuth 或「需要認證」畫面時：
 
-1. 確認網址是 `https://lair-space-mcp.seeulair.com/visitor`，結尾是 `/visitor`。同一個網域的其他路徑是展商用的服務，**需要**登入。
+1. 確認網址是 `https://visit.seeulair.com/mcp`，結尾是 `/mcp`。以前加過舊網址 `https://lair-space-mcp.seeulair.com/visitor` 的也還能用，但那個網域的其他路徑是展商用的服務，**需要**登入；建議刪掉重加新網址。
 2. 確認設定裡沒有填 `Authorization` 或其他 header。
 3. 還是跳登入 → 請[開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)，附上工具名稱與版本。
 

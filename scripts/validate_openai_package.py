@@ -50,7 +50,7 @@ checks = {
     "logo path": (root / "assets/logo.png").is_file(),
     "privacy policy URL": ext["privacyPolicyURL"] == "https://support.seeulair.com/article?subject=6",
     "terms URL": ext["termsOfServiceURL"] == "https://support.seeulair.com/article?subject=7",
-    "endpoint": server["url"] == "https://lair-space-mcp.seeulair.com/visitor",
+    "endpoint": server["url"] == "https://visit.seeulair.com/mcp",
     "authentication": server["extensions"]["com.openai"]["auth"]["type"] == "none",
     "auth extension shape": set(server["extensions"]) == {"com.openai"} and set(server["extensions"]["com.openai"]) == {"auth"},
     "OpenAI metadata": ext["developerName"] and ext["privacyPolicyURL"] and ext["termsOfServiceURL"],

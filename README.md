@@ -11,7 +11,7 @@
 連接網址：
 
 ```text
-https://lair-space-mcp.seeulair.com/visitor
+https://visit.seeulair.com/mcp
 ```
 
 ---
@@ -27,7 +27,7 @@ https://lair-space-mcp.seeulair.com/visitor
 ### Claude Code
 
 ```bash
-claude mcp add --scope user --transport http seeulair https://lair-space-mcp.seeulair.com/visitor
+claude mcp add --scope user --transport http seeulair https://visit.seeulair.com/mcp
 ```
 
 > `--scope user` 是刻意加的 —— 不帶它的話，設定只綁在你**執行指令當下的資料夾**，換個資料夾開 Claude Code 就會 `/mcp` 看不到工具。這是最常見的雷。
@@ -40,7 +40,7 @@ claude mcp add --scope user --transport http seeulair https://lair-space-mcp.see
 ### Codex CLI
 
 ```bash
-codex mcp add seeulair --url https://lair-space-mcp.seeulair.com/visitor
+codex mcp add seeulair --url https://visit.seeulair.com/mcp
 ```
 
 已新增的連線可從 `codex mcp list` 查看。

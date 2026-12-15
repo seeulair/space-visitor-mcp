@@ -3,7 +3,7 @@
   "mcpServers": {
     "seeulair-visitor": {
       "type": "streamable-http",
-      "url": "https://lair-space-mcp.seeulair.com/visitor",
+      "url": "https://visit.seeulair.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": { "type": "none" }

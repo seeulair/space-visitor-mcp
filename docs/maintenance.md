@@ -2,7 +2,7 @@
 
 ## 與服務端的對應
 
-服務端是內部 GitLab 的 `lair-space-visitor-mcp`，決策紀錄在它的 `docs/decisions.md`。服務端另有英文說明頁 `/visitor/docs` 與繁中說明頁 `/visitor/docs/zh`，給上架審核與直接連過去的人看。
+服務端是內部 GitLab 的 `lair-space-visitor-mcp`，決策紀錄在它的 `docs/decisions.md`。服務端另有英文說明頁 `https://visit.seeulair.com/docs` 與繁中說明頁 `https://visit.seeulair.com/docs/zh`，給上架審核與直接連過去的人看。
 
 服務端改了工具名、參數或回傳欄位，同一個發布週期內更新本 repo 的 `README.md`、`docs/tools.md`、`skills/`，以及服務端的兩個說明頁。
 
@@ -47,23 +47,25 @@ README 只能寫實測過的設定方式。下表記錄誰在什麼時候、用�
 
 ## endpoint 變更
 
-`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出八個工具，以及 `/visitor` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`、`.mcp.json`。
+`.github/workflows/endpoint-liveness.yml` 每日檢查 `initialize` 回 200、`tools/list` 列出八個工具，以及 `/mcp` 的 OAuth metadata 宣告沒有授權伺服器。排程是 UTC 01:00（台北 09:00），也可以在 Actions 分頁手動觸發。GitHub 會在 repo 60 天沒有活動時自動停用排程 workflow，收到通知時到 Actions 分頁重新啟用。CI 轉紅時，先確認 URL 與工具清單，再同步更新 `README.md`、`docs/troubleshooting.md`、`docs/tools.md`、`server.json`、`.mcp.json`。
 
 ### ⚠️ 不要讓 endpoint 廣告 OAuth
 
-`/visitor` 和展商版共用 `lair-space-mcp.seeulair.com`（服務端決策 D10）。2026-12-11 實測：
+2026-12-16 起連接網址是 `https://visit.seeulair.com/mcp`，訪客版有自己的網域（服務端決策 D59）。2026-12-16 實測：
 
 | 路徑 | 狀態 |
 | --- | --- |
-| `/.well-known/oauth-protected-resource` | 200（展商版的） |
-| `/.well-known/oauth-protected-resource/visitor` | 200，`authorization_servers` 為空（訪客版自己回的） |
+| `/.well-known/oauth-protected-resource` | 404 |
+| `/.well-known/oauth-protected-resource/mcp` | 200，`authorization_servers` 為空 |
 | `/.well-known/oauth-authorization-server` | 404 |
-| `POST /visitor` 不帶認證 | 200，不帶 `WWW-Authenticate` |
+| `POST /mcp` 不帶認證 | 200，不帶 `WWW-Authenticate` |
 
 **免登入體驗靠兩件事：**
 
-1. **`/visitor` 永遠不回 401**，也不帶 `WWW-Authenticate`。不要在 `/visitor` 前面加任何認證層。
-2. **`/.well-known/oauth-protected-resource/visitor` 一定要回 200，而且 `authorization_servers` 為空。** 有些 client（例如 Codex）不等 401，加入時就主動探測 OAuth。這個路徑 404 時，它會退回網域根目錄那份展商版設定，跳出訪客用不到的 account.seeulair.com 登入。2026-12-11 實測過一次，修正後才補上這個路徑（服務端決策 D21；nginx 的 `location = /.well-known/oauth-protected-resource/visitor` 轉給訪客版）。
+1. **`/mcp` 永遠不回 401**，也不帶 `WWW-Authenticate`。不要在 `/mcp` 前面加任何認證層。
+2. **`/.well-known/oauth-protected-resource/mcp` 一定要回 200，而且 `authorization_servers` 為空。** 有些 client（例如 Codex）不等 401，加入時就主動探測 OAuth。2026-12-11 舊網域實測過：這個路徑 404 時，Codex 退回網域根目錄那份展商版設定，跳出訪客用不到的 account.seeulair.com 登入（服務端決策 D21）。
+
+舊網址 `https://lair-space-mcp.seeulair.com/visitor` 是展商版的網域，為了已經加過連接器的人仍然轉給訪客版：`POST /visitor` 由 nginx 轉到 `/mcp`（不轉址，client 多半不跟 POST 轉址），`/.well-known/oauth-protected-resource/visitor` 由 nginx 回固定的 `authorization_servers: []`，`/visitor/*` 的網頁 301 到新網域。這三條在服務端 README 的〈部署〉。
 
 改 nginx 或搬網域時，兩件事都要重新驗證。
 
@@ -76,7 +78,7 @@ repo 根目錄就是一個外掛，同時是只列這一個外掛的市集：
 | `.agents/plugins/marketplace.json` | Codex（App 的「新增外掛市集」、`codex plugin marketplace add`） |
 | `.codex-plugin/plugin.json` | Codex 外掛本體：名稱、說明、圖示、範例 prompt、`skills`、`mcpServers` |
 | `.claude-plugin/marketplace.json`、`.claude-plugin/plugin.json` | Claude Code（`/plugin marketplace add`） |
-| `.mcp.json` | 兩邊共用的連線設定，只有 `/visitor` 一個網址，**不要加 `oauth_resource` 或任何 header** |
+| `.mcp.json` | 兩邊共用的連線設定，只有 `/mcp` 一個網址，**不要加 `oauth_resource` 或任何 header** |
 | `assets/logo.png` | 外掛圖示，和服務端的 `icon.png` 同一張 |
 
 - endpoint 變更時 `.mcp.json` 也要改（見上一節）。

@@ -1,5 +1,5 @@
 {
-  "endpoint": "https://lair-space-mcp.seeulair.com/visitor",
+  "endpoint": "https://visit.seeulair.com/mcp",
   "readOnly": true,
   "checks": [
     {

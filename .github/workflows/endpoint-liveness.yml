@@ -15,20 +15,20 @@ jobs:
       - name: initialize 應回 200（免登入）
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST \
-            https://lair-space-mcp.seeulair.com/visitor \
+            https://visit.seeulair.com/mcp \
             -H "Content-Type: application/json" \
             -H "Accept: application/json, text/event-stream" \
             -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"liveness","version":"1.0"}}}')
           echo "HTTP $code"
           if [ "$code" != "200" ]; then
-            echo "::error::預期 200，實際收到 $code。401 代表 /visitor 被加上認證，會讓 client 跑 OAuth 流程，見 docs/maintenance.md。"
+            echo "::error::預期 200，實際收到 $code。401 代表 /mcp 被加上認證，會讓 client 跑 OAuth 流程，見 docs/maintenance.md。"
             echo "::error::若 endpoint URL 有變更，需同步更新 README.md、docs/troubleshooting.md、docs/tools.md、server.json。"
             exit 1
           fi
       - name: tools/list 應列出八個工具
         run: |
           tools=$(curl -s --max-time 20 -X POST \
-            https://lair-space-mcp.seeulair.com/visitor \
+            https://visit.seeulair.com/mcp \
             -H "Content-Type: application/json" \
             -H "Accept: application/json, text/event-stream" \
             -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -r '.result.tools[].name' | sort | tr '\n' ' ')
@@ -38,11 +38,11 @@ jobs:
             echo "::error::工具清單和文件不一致。服務端改了工具時，同步更新 README.md、docs/tools.md、skills/。"
             exit 1
           fi
-      - name: /visitor 應宣告沒有授權伺服器
+      - name: /mcp 應宣告沒有授權伺服器
         run: |
-          servers=$(curl -s --max-time 20 https://lair-space-mcp.seeulair.com/.well-known/oauth-protected-resource/visitor | jq -c '.authorization_servers')
+          servers=$(curl -s --max-time 20 https://visit.seeulair.com/.well-known/oauth-protected-resource/mcp | jq -c '.authorization_servers')
           echo "authorization_servers: $servers"
           if [ "$servers" != "[]" ]; then
-            echo "::error::/.well-known/oauth-protected-resource/visitor 應回 authorization_servers: []，實際為 $servers。少了這份，Codex 會跳出展商版登入，見 docs/maintenance.md。"
+            echo "::error::/.well-known/oauth-protected-resource/mcp 應回 authorization_servers: []，實際為 $servers。少了這份，Codex 會跳出展商版登入，見 docs/maintenance.md。"
             exit 1
           fi
