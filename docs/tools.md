@@ -1,6 +1,6 @@
 # 工具詳表
 
-八個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/s1nv47c1` 的 `short_id` 是 `s1nv47c1`。
+八個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是展覽網址的最後一段：`https://space.seeulair.com/rrqexykw` 的 `short_id` 是 `rrqexykw`。
 
 `locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
 

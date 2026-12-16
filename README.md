@@ -6,7 +6,7 @@
 
 > **免費、免登入、全部唯讀。** 不需要帳號、金鑰或 OAuth，接上連接網址就能用。
 >
-> 你只需要一個**展覽網址**，例如 `https://space.seeulair.com/s1nv47c1`。只有已上架的公開展覽查得到；主辦設了驗票或限現場參觀的展覽，在這裡查不到，**那不是這個 MCP 壞掉**。
+> 你只需要一個**展覽網址**，例如 `https://space.seeulair.com/rrqexykw`。只有已上架的公開展覽查得到；主辦設了驗票或限現場參觀的展覽，在這裡查不到，**那不是這個 MCP 壞掉**。
 
 連接網址：
 
@@ -22,7 +22,7 @@ https://visit.seeulair.com/mcp
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出八個唯讀工具，再幫我查 https://space.seeulair.com/s1nv47c1 這個展覽在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出八個唯讀工具，再幫我查 https://space.seeulair.com/rrqexykw 這個展覽在介紹什麼。
 
 ### Claude Code
 
@@ -97,9 +97,9 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 
 直接這樣問就行：
 
-- 「https://space.seeulair.com/s1nv47c1 這個展有哪些攤位？」
-- 「TREE13 的攤位在哪？給我連結。」
-- 「我在現場，服務台在哪？」
+- 「https://space.seeulair.com/rrqexykw 有哪些景點？」
+- 「女王頭在哪？給我連結。」
+- 「我在現場，遊客中心在哪？」
 - 「這個展有哪些環景圖？怎麼看？」
 
 更多範例 → [範例 Prompt](docs/prompts.md)　｜　工具欄位詳表 → [MCP 工具詳表](docs/tools.md)

@@ -9,14 +9,14 @@ import urllib.request
 
 URL = "https://visit.seeulair.com/mcp"
 EXPECTED = {
-    "get_exhibition": {"short_id": "s1nv47c1"},
-    "list_exhibits": {"short_id": "s1nv47c1", "query": ""},
-    "get_exhibit": {"short_id": "s1nv47c1", "node_id": "__smoke_test_invalid_node__"},
-    "list_panoramas": {"short_id": "s1nv47c1"},
-    "get_vr_guide": {"short_id": "s1nv47c1"},
-    "list_exhibition_events": {"short_id": "s1nv47c1"},
-    "list_faq_questions": {"short_id": "s1nv47c1"},
-    "ask_ai_guide": {"short_id": "s1nv47c1", "question": "請簡短介紹這個展覽。"},
+    "get_exhibition": {"short_id": "rrqexykw"},
+    "list_exhibits": {"short_id": "rrqexykw", "query": ""},
+    "get_exhibit": {"short_id": "rrqexykw", "node_id": "__smoke_test_invalid_node__"},
+    "list_panoramas": {"short_id": "rrqexykw"},
+    "get_vr_guide": {"short_id": "rrqexykw"},
+    "list_exhibition_events": {"short_id": "rrqexykw"},
+    "list_faq_questions": {"short_id": "rrqexykw"},
+    "ask_ai_guide": {"short_id": "yijufso9", "question": "請簡短介紹這個展覽。"},
 }
 
 class MCP:

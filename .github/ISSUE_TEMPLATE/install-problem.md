@@ -22,6 +22,6 @@ labels: install
 
 ## 我查的展覽網址
 
-<!-- 例如 https://space.seeulair.com/s1nv47c1 -->
+<!-- 例如 https://space.seeulair.com/rrqexykw -->
 
 ## 我做了什麼、預期什麼、實際發生什麼
