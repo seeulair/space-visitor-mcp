@@ -13,6 +13,7 @@
         "ask_ai_guide",
         "get_exhibit",
         "get_exhibition",
+        "get_route",
         "get_vr_guide",
         "list_exhibition_events",
         "list_exhibits",
@@ -46,6 +47,11 @@
     },
     {
       "name": "get_exhibition",
+      "passed": true,
+      "isError": false
+    },
+    {
+      "name": "get_route",
       "passed": true,
       "isError": false
     },

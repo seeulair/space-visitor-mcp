@@ -12,6 +12,7 @@ EXPECTED = {
     "get_exhibition": {"short_id": "rrqexykw"},
     "list_exhibits": {"short_id": "rrqexykw", "query": ""},
     "get_exhibit": {"short_id": "rrqexykw", "node_id": "__smoke_test_invalid_node__"},
+    "get_route": {"short_id": "s1nv47c1", "to_node_id": 24848},
     "list_panoramas": {"short_id": "rrqexykw"},
     "get_vr_guide": {"short_id": "rrqexykw"},
     "list_exhibition_events": {"short_id": "rrqexykw"},

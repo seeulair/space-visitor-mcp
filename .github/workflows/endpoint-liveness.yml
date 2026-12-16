@@ -33,7 +33,7 @@ jobs:
             -H "Accept: application/json, text/event-stream" \
             -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -r '.result.tools[].name' | sort | tr '\n' ' ')
           echo "$tools"
-          expected="ask_ai_guide get_exhibit get_exhibition get_vr_guide list_exhibition_events list_exhibits list_faq_questions list_panoramas "
+          expected="ask_ai_guide get_exhibit get_exhibition get_route get_vr_guide list_exhibition_events list_exhibits list_faq_questions list_panoramas "
           if [ "$tools" != "$expected" ]; then
             echo "::error::工具清單和文件不一致。服務端改了工具時，同步更新 README.md、docs/tools.md、skills/。"
             exit 1
