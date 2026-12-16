@@ -1,6 +1,6 @@
 {
   "name": "seeulair-visitor",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Ask about venues on Seeulair Space: places, where they are on the floor plan, 360° panoramas, the narrated VR tour, events and the venue's own AI guide. Read-only, no sign-in.",
   "author": {
     "name": "Seeulair",
@@ -25,9 +25,9 @@
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/logo.png",
     "defaultPrompt": [
-      "https://space.seeulair.com/vd19ctiq 的微熱山丘在哪？給我平面圖和實景",
-      "https://space.seeulair.com/vd19ctiq 有語音導覽嗎？給我播放的連結",
-      "https://space.seeulair.com/rrqexykw 有哪些景點？幫我挑看奇岩的"
+      "用 Seeulair 帶我逛 https://space.seeulair.com/rrqexykw，先問我想看什麼",
+      "https://space.seeulair.com/rrqexykw 的女王頭在哪？給我平面圖和實景",
+      "https://space.seeulair.com/rrqexykw 有語音導覽嗎？給我播放的連結"
     ],
     "brandColor": "#2563EB"
   }

@@ -2,7 +2,15 @@
 
 [![endpoint liveness](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml)
 
-用你自己的 AI 工具查 Seeulair Space 上的場域：場域概況、地點、活動行程、常見問題，也能直接問場域自己的 AI 導覽。英文名稱為 Seeulair MCP。
+**讓你的 AI 助理，帶你逛場域。** 用你自己的 AI 工具查 Seeulair Space 上的場域：場域概況、地點、活動行程、常見問題，也能直接問場域自己的 AI 導覽。英文名稱為 Seeulair MCP。
+
+*English: let your own AI assistant show you around venues on Seeulair Space. Setup guide → <https://visit.seeulair.com/docs>*
+
+| 360° 環景 | 平面圖位置 | VR 語音導覽 |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/view-zh.jpg" width="240" alt="手機上的地點頁：野柳女王頭的 360° 環景，標出這個地點"> | <img src="assets/screenshots/map-zh.jpg" width="240" alt="平面圖位置：紅圈與箭頭標出女王頭所在的第二區，下方列出鄰近地點"> | <img src="assets/screenshots/tour-zh.jpg" width="240" alt="VR 語音導覽播放中：鏡頭在環景裡轉動，下方是段落進度與播放鍵"> |
+
+AI 推薦地點時會附上這種頁面的連結，手機點開就能看。圖解說明見 <https://visit.seeulair.com/docs/zh>。
 
 > **免費、免登入、全部唯讀。** 不需要帳號、金鑰或 OAuth，接上連接網址就能用。
 >
@@ -95,7 +103,13 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 | `list_faq_questions` | 主辦單位整理的常見問題（只有題目） |
 | `ask_ai_guide` | 問場域自己的 AI 導覽，答案來自主辦單位的知識庫 |
 
-直接這樣問就行：
+第一次用，貼這句就好，AI 會先問你想看什麼：
+
+> 用 Seeulair 帶我逛「小步旅行 × 野柳地質公園 YEHLIU GEOPARK」：https://space.seeulair.com/rrqexykw。先問我想看什麼。
+
+在現場掃到 Seeulair 的 QR code，會打開這個場域的入口頁（`https://visit.seeulair.com/go/場域代碼`），上面有一鍵開啟 AI 助理並帶入這句提問的按鈕。
+
+也可以直接問：
 
 - 「https://space.seeulair.com/rrqexykw 有哪些景點？」
 - 「女王頭在哪？給我連結。」
@@ -151,13 +165,3 @@ AI 會給你直接開啟某張環景圖的網址，用手機或電腦的瀏覽�
 本 repo 的文件、Agent Skill、`server.json` 與設定範例以 [MIT](LICENSE) 授權 —— 歡迎轉載、翻譯、引用，請保留著作權標示。
 
 本 repo **不含服務端原始碼**。
-
-## 8. OpenAI Plugins Directory（準備送審）
-
-OpenAI 套件與審查材料位於 [`distribution/openai/`](distribution/openai/)。ZIP 可用以下指令產生：
-
-```bash
-distribution/openai/build.sh
-```
-
-產物為 `artifacts/seeulair-visitor-openai.zip`。上架前請依 [審查測試與 Demo 腳本](docs/openai-review.md) 執行測試，再由已完成 OpenAI 身分驗證的組織管理者上傳 ZIP 至 OpenAI Plugins 提交入口、完成 MCP 網域驗證及審查流程。此套件目前是送審準備，**不代表已提交、核准或正式上架**。

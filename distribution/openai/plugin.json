@@ -25,9 +25,9 @@
         "privacyPolicyURL": "https://support.seeulair.com/article?subject=6",
         "termsOfServiceURL": "https://support.seeulair.com/article?subject=7",
         "defaultPrompt": [
-          "What places are at this venue? https://space.seeulair.com/rrqexykw",
-          "Where can I find a particular place, and can you show me its floor plan location?",
-          "Does this venue have events or an audio tour?"
+          "Use Seeulair to guide me through https://space.seeulair.com/rrqexykw. Ask me what I would like to see first.",
+          "Where is the Queen's Head in https://space.seeulair.com/rrqexykw? Show me its floor plan location.",
+          "Does https://space.seeulair.com/rrqexykw have an audio tour? Give me the link."
         ],
         "brandColor": "#2563EB",
         "logo": "./assets/logo.png"

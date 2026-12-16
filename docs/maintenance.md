@@ -98,6 +98,15 @@ repo 根目錄就是一個外掛，同時是只列這一個外掛的市集：
 ### 下游目錄
 
 - **ChatGPT 外掛**：送審套件在服務端 repo 的 `chatgpt-plugin/`（服務端決策 D19）。
+- **OpenAI Plugins Directory（準備送審）**
+
+  OpenAI 套件與審查材料位於 [`distribution/openai/`](../distribution/openai/)。ZIP 可用以下指令產生：
+
+  ```bash
+  distribution/openai/build.sh
+  ```
+
+  產物為 `artifacts/seeulair-visitor-openai.zip`。上架前請依 [審查測試與 Demo 腳本](openai-review.md) 執行測試，再由已完成 OpenAI 身分驗證的組織管理者上傳 ZIP 至 OpenAI Plugins 提交入口、完成 MCP 網域驗證及審查流程。此套件目前是送審準備，**不代表已提交、核准或正式上架**。
 - **Meta Muse 國際目錄**：服務端名稱、工具說明已改英文，說明頁的營運者改用登記名稱（服務端決策 D11、D12）。上架進度待補。
 - **Glama** 會同步官方 Registry 的遠端條目；本服務免登入，不需要提供測試金鑰。
 - **Anthropic Connectors Directory** 有自己的公開目錄審核。[Anthropic 公開目錄政策](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
@@ -122,3 +131,5 @@ repo 內的 `README.md`、`docs/`、`skills/` 之間用相對路徑即可。
 | `CONTRIBUTING.md` | 不收外部 PR，放這份檔案等於暗示歡迎貢獻；政策一行寫在 README〈問題回報〉與 PR 模板，兩處措辭要一致 |
 
 demo GIF 和截圖**可以做**：這個服務免登入，錄得到不含個人資料的公開試玩。要做時先定截圖規格再放。
+
+README 的截圖在 `assets/screenshots/`，規格：野柳地質公園（`rrqexykw`）的女王頭地點頁、平面圖位置與 VR 語音導覽，繁中介面，視窗 390×664、JPEG 品質 85，從正式站 `https://visit.seeulair.com` 截取。頁面配色或版面改了就照同一規格重截。
