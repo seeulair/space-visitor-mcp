@@ -16,7 +16,7 @@ EXPECTED = {
     "get_vr_guide": {"short_id": "rrqexykw"},
     "list_exhibition_events": {"short_id": "rrqexykw"},
     "list_faq_questions": {"short_id": "rrqexykw"},
-    "ask_ai_guide": {"short_id": "yijufso9", "question": "請簡短介紹這個展覽。"},
+    "ask_ai_guide": {"short_id": "yijufso9", "question": "請簡短介紹這個場域。"},
 }
 
 class MCP:

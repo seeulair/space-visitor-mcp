@@ -6,6 +6,6 @@ contact_links:
   - name: 疑難排解
     url: https://github.com/seeulair/space-visitor-mcp/blob/main/docs/troubleshooting.md
     about: 開 issue 前請先看這裡，多數問題有現成解法
-  - name: 展覽內容有誤
+  - name: 場域內容有誤
     url: https://support.seeulair.com
-    about: 攤位、活動、介紹由各展覽主辦提供，請聯絡主辦單位
+    about: 地點、活動、介紹由各場域的主辦單位提供，請聯絡主辦單位

@@ -20,7 +20,7 @@ labels: install
 
 <!-- 回幾號？ -->
 
-## 我查的展覽網址
+## 我查的場域網址
 
 <!-- 例如 https://space.seeulair.com/rrqexykw -->
 

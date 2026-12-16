@@ -2,11 +2,11 @@
 
 [![endpoint liveness](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml)
 
-用你自己的 AI 工具查 Seeulair Space 上的展覽：展覽概況、攤位與展品、活動行程、常見問題，也能直接問展覽自己的 AI 導覽。英文名稱為 Seeulair MCP。
+用你自己的 AI 工具查 Seeulair Space 上的場域：場域概況、地點、活動行程、常見問題，也能直接問場域自己的 AI 導覽。英文名稱為 Seeulair MCP。
 
 > **免費、免登入、全部唯讀。** 不需要帳號、金鑰或 OAuth，接上連接網址就能用。
 >
-> 你只需要一個**展覽網址**，例如 `https://space.seeulair.com/rrqexykw`。只有已上架的公開展覽查得到；主辦設了驗票或限現場參觀的展覽，在這裡查不到，**那不是這個 MCP 壞掉**。
+> 你只需要一個**場域網址**，例如 `https://space.seeulair.com/rrqexykw`。只有已上架的公開場域查得到；主辦設了驗票或限現場參觀的場域，在這裡查不到，**那不是這個 MCP 壞掉**。
 
 連接網址：
 
@@ -22,7 +22,7 @@ https://visit.seeulair.com/mcp
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出八個唯讀工具，再幫我查 https://space.seeulair.com/rrqexykw 這個展覽在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出八個唯讀工具，再幫我查 https://space.seeulair.com/rrqexykw 這個場域在介紹什麼。
 
 ### Claude Code
 
@@ -45,7 +45,7 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 
 已新增的連線可從 `codex mcp list` 查看。
 
-### 用外掛市集安裝（連線和逛展 Skill 一次裝好）
+### 用外掛市集安裝（連線和逛場域 Skill 一次裝好）
 
 這個 repo 本身就是外掛市集，市集名稱 `seeulair`，外掛名稱 `seeulair-visitor`。
 
@@ -86,21 +86,21 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 
 | 工具 | 用途 |
 | --- | --- |
-| `get_exhibition` | 展覽概況：名稱、介紹、網址、展品數、有沒有 AI 導覽，以及 VR 語音導覽播放頁 |
-| `list_exhibits` | 攤位、展品、場內設施列表，可用關鍵字篩選 |
-| `get_exhibit` | 單一攤位的介紹、照片、連結、文件、影片，附直接開啟該攤位的網址，以及它在平面圖上的位置與鄰近攤位 |
+| `get_exhibition` | 場域概況：名稱、介紹、網址、地點數、有沒有 AI 導覽，以及 VR 語音導覽播放頁 |
+| `list_exhibits` | 地點、場內設施列表，可用關鍵字篩選 |
+| `get_exhibit` | 單一地點的介紹、照片、連結、文件、影片，附直接開啟該地點的網址，以及它在平面圖上的位置與鄰近地點 |
 | `list_panoramas` | 360° 環景圖列表，依區域或樓層分組，附直接開啟的網址與檢視方法 |
-| `get_vr_guide` | VR 語音導覽：每段走過的環景、介紹的攤位、旁白，附可以直接聽的播放頁 |
+| `get_vr_guide` | VR 語音導覽：每段走過的環景、介紹的地點、旁白，附可以直接聽的播放頁 |
 | `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
-| `list_faq_questions` | 展方整理的常見問題（只有題目） |
-| `ask_ai_guide` | 問展覽自己的 AI 導覽，答案來自展方的知識庫 |
+| `list_faq_questions` | 主辦單位整理的常見問題（只有題目） |
+| `ask_ai_guide` | 問場域自己的 AI 導覽，答案來自主辦單位的知識庫 |
 
 直接這樣問就行：
 
 - 「https://space.seeulair.com/rrqexykw 有哪些景點？」
 - 「女王頭在哪？給我連結。」
 - 「我在現場，遊客中心在哪？」
-- 「這個展有哪些環景圖？怎麼看？」
+- 「這個場域有哪些環景圖？怎麼看？」
 
 更多範例 → [範例 Prompt](docs/prompts.md)　｜　工具欄位詳表 → [MCP 工具詳表](docs/tools.md)
 
@@ -114,12 +114,12 @@ AI 會給你直接開啟某張環景圖的網址，用手機或電腦的瀏覽�
 | 拉近、拉遠 | 滾動滑鼠滾輪 | 雙指縮放 |
 | 移動到下一張環景圖 | 點擊畫面中的標誌，或從右側的環景圖清單直接挑一張 | 同左 |
 | 切換區域或樓層 | 畫面上方的下拉選單 | 同左 |
-| 查看展品資訊 | 點擊展品上的節點 | 同左 |
+| 查看地點資訊 | 點擊地點上的節點 | 同左 |
 
 ## 3. 資料處理與權限
 
-1. MCP 提供的是展覽資料查詢工具，沒有報名、購票、聯絡展商或修改展覽資料的工具。
-2. 查詢展覽與 AI 導覽的問題會送到 Seeulair 訪客服務。`ask_ai_guide` 會由服務端使用 AWS Bedrock 產生回答；問題文字因此會交由服務及其 Bedrock 處理流程處理。
+1. MCP 提供的是場域資料查詢工具，沒有報名、購票、聯絡主辦單位與店家或修改場域資料的工具。
+2. 查詢場域與 AI 導覽的問題會送到 Seeulair 訪客服務。`ask_ai_guide` 會由服務端使用 AWS Bedrock 產生回答；問題文字因此會交由服務及其 Bedrock 處理流程處理。
 3. 查詢結果會回到你使用的 AI 工具，並由該工具依其資料處理方式提供模型回覆。
 4. 記錄、保留期限、Bedrock 資料處理條件及其他資料控制，請以[隱私政策](https://support.seeulair.com/article?subject=6)及服務端現行設定為準。本文件不對尚未獨立驗證的保存、訓練或刪除行為作保證。
 
@@ -128,19 +128,19 @@ AI 會給你直接開啟某張環景圖的網址，用手機或電腦的瀏覽�
 最常見的三個原因：
 
 1. **`/mcp` 看不到工具** —— 多半是 Claude Code 的資料夾 scope 問題，見 [設定你的 AI 工具](#1-設定你的-ai-工具) 的 scope 警告。
-2. **查不到某個展覽** —— 網址打錯、展覽還沒上架，或主辦設了驗票／限現場參觀。
-3. **AI 導覽回「稍後再試」** —— 整個服務共用每分鐘 8 次的 AI 導覽額度，等一分鐘再問；其他工具不受影響。
+2. **查不到某個場域** —— 網址打錯、場域還沒上架，或主辦設了驗票／限現場參觀。
+3. **AI 導覽回「稍後再試」** —— AI 導覽額度是整個服務每分鐘最多 8 次、同一位使用者最多 4 次，等一分鐘再問；其他工具不受影響。
 
 完整除錯與一行自檢指令 → [疑難排解](docs/troubleshooting.md)
 
 ## 5. 用 Skill 協助查詢
 
-完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[逛展 Skill](skills/README.md)。Skill 會引導 AI 從網址取出展覽代碼、先核對展期，再查攤位、活動或問 AI 導覽，並分清楚哪些是展方資料、哪些是推測。
+完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[逛場域 Skill](skills/README.md)。Skill 會引導 AI 從網址取出場域代碼、先核對開放期間，再查地點、活動或問 AI 導覽，並分清楚哪些是主辦單位資料、哪些是推測。
 
 ## 6. 問題回報
 
 - 安裝或使用問題 → [開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)
-- 展覽內容有誤（攤位、活動、介紹）→ 請聯絡該展覽的主辦單位，我們不經手展方資料
+- 場域內容有誤（地點、活動、介紹）→ 請聯絡該場域的主辦單位，我們不經手主辦單位資料
 - 安全性問題 → 見 [SECURITY.md](SECURITY.md)，**請勿**開公開 issue
 - 其他 Seeulair 產品問題 → [支援中心](https://support.seeulair.com)
 

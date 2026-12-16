@@ -40,29 +40,29 @@ PY
 
 這個服務不需要登入。看到 OAuth 或「需要認證」畫面時：
 
-1. 確認網址是 `https://visit.seeulair.com/mcp`，結尾是 `/mcp`。以前加過舊網址 `https://lair-space-mcp.seeulair.com/visitor` 的也還能用，但那個網域的其他路徑是展商用的服務，**需要**登入；建議刪掉重加新網址。
+1. 確認網址是 `https://visit.seeulair.com/mcp`，結尾是 `/mcp`。以前加過舊網址 `https://lair-space-mcp.seeulair.com/visitor` 的也還能用，但那個網域的其他路徑是主辦單位管理用的服務，**需要**登入；建議刪掉重加新網址。
 2. 確認設定裡沒有填 `Authorization` 或其他 header。
 3. 還是跳登入 → 請[開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)，附上工具名稱與版本。
 
-## 查不到某個展覽
+## 查不到某個場域
 
-1. **網址或代碼打錯** —— 代碼是展覽網址最後一段，大小寫要一致。
-2. **展覽還沒上架**，或主辦已下架。
-3. **主辦設了驗票或限現場參觀** —— 這類展覽刻意不開放給 MCP 查詢，在展覽網頁上看得到也一樣。
+1. **網址或代碼打錯** —— 代碼是場域網址最後一段，大小寫要一致。
+2. **場域還沒上架**，或主辦已下架。
+3. **主辦設了驗票或限現場參觀** —— 這類場域刻意不開放給 MCP 查詢，在場域網頁上看得到也一樣。
 
 ## AI 導覽回「稍後再試」
 
-整個服務共用每分鐘 8 次的 AI 導覽額度，等一分鐘再問。其他五個工具不受影響。
+AI 導覽額度是整個服務每分鐘最多 8 次、同一位使用者最多 4 次，等一分鐘再問。其他工具不受影響。
 
-另一種情況是該展覽**沒有開 AI 導覽**，`get_exhibition` 的 `ai_guide_available` 會是 `false`，這時只能用其他工具查。
+另一種情況是該場域**沒有開 AI 導覽**，`get_exhibition` 的 `ai_guide_available` 會是 `false`，這時只能用其他工具查。
 
 ## 資料好像不是最新的
 
-展覽資料有最多約 **60 秒**的快取。展方剛改的內容，等一分鐘再查。
+場域資料有最多約 **60 秒**的快取。主辦單位剛改的內容，等一分鐘再查。
 
-## 答案和展覽網頁不一樣
+## 答案和場域網頁不一樣
 
-展品、活動、介紹的內容都由各展覽的主辦提供。內容有誤請聯絡主辦單位；MCP 回傳的和網頁不一致，才是我們的問題，請[開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)。
+地點、活動、介紹的內容都由各場域的主辦單位提供。內容有誤請聯絡主辦單位；MCP 回傳的和網頁不一致，才是我們的問題，請[開一張 issue](https://github.com/seeulair/space-visitor-mcp/issues/new/choose)。
 
 ## 還是不行
 

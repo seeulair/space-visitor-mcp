@@ -10,7 +10,7 @@
     {
       "name": "seeulair-visitor",
       "source": "./",
-      "description": "Ask about exhibitions on Seeulair Space: exhibits, floor plan locations, 360° panoramas, the narrated VR tour, events and the exhibition's AI guide. Read-only, no sign-in.",
+      "description": "Ask about venues on Seeulair Space: places, floor plan locations, 360° panoramas, the narrated VR tour, events and the venue's AI guide. Read-only, no sign-in.",
       "homepage": "https://github.com/seeulair/space-visitor-mcp",
       "category": "travel"
     }
