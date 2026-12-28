@@ -19,7 +19,7 @@
 ## Reviewer Instructions
 
 - 使用套件內 `mcp.json` 指定的 HTTPS MCP endpoint；Authentication 設為 none，不需測試帳號。
-- 連線後確認八個工具可列出，逐項確認工具名稱、用途、輸入及 `readOnlyHint` annotations。
+- 連線後確認九個工具可列出，逐項確認工具名稱、用途、輸入及 `readOnlyHint` annotations。
 - 以正向測試確認公開場域概況、地點、環景、VR 語音導覽、活動、FAQ 與 AI 導覽流程。
 - 以反向測試確認無效輸入以明確錯誤呈現、寫入要求不會觸發任何寫入、受限資料要求不會越權。
 - AI 導覽的可用性及內容依場域是否公開、是否啟用導覽及服務額度而異。若工具回傳失敗，請記錄工具名稱、時間及錯誤文字，勿重複呼叫造成額度消耗。
@@ -42,7 +42,7 @@
 ## 本地驗證與產物
 
 - `scripts/validate_openai_package.py`：以官方 Agent Plugins 1.0.0 JSON Schemas 驗證 portable manifest 與 MCP 核心。官方 `mcp.schema.json` 目前未包含提交文件要求的 `extensions.com.openai.auth` 且禁止額外欄位；因此工具會另外依提交文件驗證此 auth extension，不能把此差異誤解為 schema 原生驗證。
-- `scripts/mcp_smoke_test.py`：連到設定中的正式唯讀 endpoint，列出並呼叫八個工具，檢查只讀 annotation 與無效地點錯誤處理。它會呼叫 AI 導覽工具一次，受共用服務額度限制。
+- `scripts/mcp_smoke_test.py`：連到設定中的正式唯讀 endpoint，列出並呼叫九個工具，檢查只讀 annotation 與無效地點錯誤處理。它會呼叫 AI 導覽工具一次，受共用服務額度限制。
 - `distribution/openai/build.sh`：執行驗證、smoke test 並產生 ZIP。
 - GitHub Actions 保存 ZIP 與 `mcp-smoke-test.json` 測試報告為 workflow artifact。
 

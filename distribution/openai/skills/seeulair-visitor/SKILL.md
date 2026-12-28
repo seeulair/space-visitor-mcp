@@ -6,7 +6,7 @@ license: MIT
 
 # 用 Seeulair 訪客 MCP 逛場域
 
-1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等八個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
+1. 使用已設定的 Seeulair 訪客 MCP。找不到 `get_exhibition` 等九個唯讀工具時，引導使用者閱讀[官方安裝指南](https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具)。
 2. 從使用者給的網址取出場域代碼 `short_id`，也就是網址最後一段。沒有網址或代碼時先問，不要猜。
 3. 先呼叫 `get_exhibition`。從 `introduction` 讀出開放期間，和今天日期比對；**場域已經結束時，先告訴使用者**，再問要不要繼續。
 4. 依問題選工具：

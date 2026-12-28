@@ -1,6 +1,8 @@
 # 工具詳表
 
-八個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是場域網址的最後一段：`https://space.seeulair.com/rrqexykw` 的 `short_id` 是 `rrqexykw`。
+九個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是場域網址的最後一段：`https://space.seeulair.com/rrqexykw` 的 `short_id` 是 `rrqexykw`。
+
+每個工具都有顯示名稱（MCP annotation 的 `title`）：`get_exhibition` Get venue、`list_exhibits` List places、`get_exhibit` Get place、`get_route` Get walking route、`list_panoramas` List panoramas、`get_vr_guide` Get VR guide、`list_faq_questions` List FAQ questions、`list_exhibition_events` List venue events、`ask_ai_guide` Ask the AI guide。`ask_ai_guide` 每次回答可能不同，所以不標 `idempotentHint`，其他八個都標。
 
 `locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
 
