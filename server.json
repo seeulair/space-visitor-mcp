@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.seeulair/visitor",
   "title": "Seeulair 訪客 MCP",
-  "description": "Explore venues on Seeulair Space: overviews, places, event schedules, FAQs and each venue's own AI guide. Read-only, no account needed.",
-  "version": "1.2.1",
+  "description": "Explore Seeulair Space venues: places, directions, VR tours and events. Read-only, no login.",
+  "version": "1.3.0",
   "websiteUrl": "https://space.seeulair.com/",
   "repository": {
     "url": "https://github.com/seeulair/space-visitor-mcp",

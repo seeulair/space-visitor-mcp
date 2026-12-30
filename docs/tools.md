@@ -1,8 +1,8 @@
 # 工具詳表
 
-九個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是場域網址的最後一段：`https://space.seeulair.com/rrqexykw` 的 `short_id` 是 `rrqexykw`。
+七個工具都是**唯讀**的。每個工具都帶 `short_id`，也就是場域網址的最後一段：`https://space.seeulair.com/rrqexykw` 的 `short_id` 是 `rrqexykw`。
 
-每個工具都有顯示名稱（MCP annotation 的 `title`）：`get_exhibition` Get venue、`list_exhibits` List places、`get_exhibit` Get place、`get_route` Get walking route、`list_panoramas` List panoramas、`get_vr_guide` Get VR guide、`list_faq_questions` List FAQ questions、`list_exhibition_events` List venue events、`ask_ai_guide` Ask the AI guide。`ask_ai_guide` 每次回答可能不同，所以不標 `idempotentHint`，其他八個都標。
+每個工具都有顯示名稱（MCP annotation 的 `title`）：`get_exhibition` Get venue、`list_exhibits` List places、`get_exhibit` Get place、`get_route` Get walking route、`list_panoramas` List panoramas、`get_vr_guide` Get VR guide、`list_exhibition_events` List venue events。七個都標 `readOnlyHint` 與 `idempotentHint`。
 
 `locale` 在每個工具都是選填，預設 `zh-cht`（繁體中文）。可傳 `en`、`ja`、`ko` 等；該語系沒有內容時，退回繁體中文，再退回英文。
 
@@ -17,8 +17,8 @@
 | `url` | 場域網址 |
 | `cover_url` | 封面圖 |
 | `product_count` | 地點與設施數 |
-| `faq_count` | 常見問題數 |
-| `ai_guide_available` | 有沒有開 AI 導覽 |
+| `faq_count` | 場域網頁上的常見問題數；這個 MCP 查不到內容 |
+| `ai_guide_available` | 場域網頁上有沒有 AI 導覽；這個 MCP 不能代問 |
 | `tour_url` | VR 語音導覽播放頁；沒有導覽（或主辦單位隱藏導覽）時為 `null` |
 
 **開放期間與地點不是獨立欄位。** 主辦單位有寫的話會在 `introduction` 裡。
@@ -126,24 +126,6 @@ VR 語音導覽：主辦單位錄好的語音帶著訪客走過一連串環景�
 | `include_past` | ❌ | 也回傳已結束的活動。預設 `false` |
 
 依開始時間排序。全天活動給 `start_date` / `end_date`，有時段的給 `start_local` / `end_local`，都是**場館時區**，另附 `timezone` 與 `location`。
-
-## `list_faq_questions(short_id, locale?)`
-
-主辦單位整理的常見問題，**只有題目**。要答案時，把題目交給 `ask_ai_guide`。
-
-## `ask_ai_guide(short_id, question, history?, locale?)`
-
-| 參數 | 必填 | 說明 |
-| --- | --- | --- |
-| `question` | ✅ | 訪客的問題，用訪客自己的語言，最多 4,000 字 |
-| `history` | ❌ | 同一段對話先前的問答，每則 `{"role": "user" \| "assistant", "text": "..."}`，只保留最後 19 則 |
-| `locale` | ❌ | `cited_exhibits` 連結的語系；答案本身跟著提問語言 |
-
-回傳 `answer`、`cited_exhibits`（答案提到的地點，各帶 `node_id` 與直連 `url`）與 `followup_questions`。
-
-### 用量上限（最常踩的坑）
-
-AI 導覽額度是**整個服務每分鐘最多 8 次，同一位使用者最多 4 次**。超過時回「稍後再試」。**不要重複問同一題**；地點資料答得出來的問題，先用其他工具查。
 
 ## Prompt：`guided_visit(short_id, interests?, time?)`
 

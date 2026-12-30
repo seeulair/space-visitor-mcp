@@ -12,12 +12,10 @@ EXPECTED = {
     "get_exhibition": {"short_id": "rrqexykw"},
     "list_exhibits": {"short_id": "rrqexykw", "query": ""},
     "get_exhibit": {"short_id": "rrqexykw", "node_id": "__smoke_test_invalid_node__"},
-    "get_route": {"short_id": "s1nv47c1", "to_node_id": 24848},
+    "get_route": {"short_id": "tolshpze", "to_node_id": 21399},
     "list_panoramas": {"short_id": "rrqexykw"},
     "get_vr_guide": {"short_id": "rrqexykw"},
     "list_exhibition_events": {"short_id": "rrqexykw"},
-    "list_faq_questions": {"short_id": "rrqexykw"},
-    "ask_ai_guide": {"short_id": "yijufso9", "question": "請簡短介紹這個場域。"},
 }
 
 class MCP:
@@ -66,7 +64,7 @@ try:
     names = {t.get("name") for t in tools}
     if names != set(EXPECTED):
         raise RuntimeError(f"tool set mismatch: expected {sorted(EXPECTED)}, got {sorted(names)}")
-    report["checks"].append({"name": "exactly eight tools listed", "passed": True, "tools": sorted(names)})
+    report["checks"].append({"name": "exactly seven tools listed", "passed": True, "tools": sorted(names)})
     bad_annotations = [t["name"] for t in tools if not t.get("annotations", {}).get("readOnlyHint", False)]
     if bad_annotations:
         raise RuntimeError(f"tools missing readOnlyHint: {bad_annotations}")
@@ -85,7 +83,7 @@ try:
             if not any(marker in serialized for marker in ("not found", "找不到", "不存在", "invalid", "error")):
                 raise RuntimeError("get_exhibit invalid node_id did not produce a clear not-found/error result")
         report["toolCalls"].append({"name": name, "passed": True, "isError": bool(call_result.get("isError", False))})
-    report["checks"].append({"name": "all eight tools invoked", "passed": True})
+    report["checks"].append({"name": "all seven tools invoked", "passed": True})
     invalid = client.request("tools/call", {"name": "get_exhibition", "arguments": {"short_id": "__invalid_smoke_test_id__"}})
     invalid_result = invalid.get("result", {})
     invalid_text = json.dumps(invalid_result, ensure_ascii=False).lower()

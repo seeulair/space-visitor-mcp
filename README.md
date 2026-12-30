@@ -2,7 +2,7 @@
 
 [![endpoint liveness](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/seeulair/space-visitor-mcp/actions/workflows/endpoint-liveness.yml)
 
-**讓你的 AI 助理，帶你逛場域。** 用你自己的 AI 工具查 Seeulair Space 上的場域：場域概況、地點、活動行程、常見問題，也能直接問場域自己的 AI 導覽。英文名稱為 Seeulair MCP。
+**讓你的 AI 助理，帶你逛場域。** 用你自己的 AI 工具查 Seeulair Space 上的場域：場域概況、地點位置、怎麼走、360° 環景、VR 語音導覽和活動行程。英文名稱為 Seeulair MCP。
 
 *English: let your own AI assistant show you around venues on Seeulair Space. Setup guide → <https://visit.seeulair.com/docs>*
 
@@ -30,7 +30,7 @@ https://visit.seeulair.com/mcp
 
 把下面這段貼給你的 AI 工具，再依照指引完成設定。
 
-> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出九個唯讀工具，再幫我查 https://space.seeulair.com/rrqexykw 這個場域在介紹什麼。
+> 請先閱讀 <https://github.com/seeulair/space-visitor-mcp#1-設定你的-ai-工具> 這一節，確認我正在使用的 AI 工具和版本，再帶我設定 Seeulair 訪客 MCP。設定完成後，先確認能列出七個唯讀工具，再幫我查 https://space.seeulair.com/rrqexykw 這個場域在介紹什麼。
 
 ### Claude Code
 
@@ -90,7 +90,7 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 
 ## 2. 能做什麼
 
-接上後你會看到九個**唯讀**工具：
+接上後你會看到七個**唯讀**工具：
 
 | 工具 | 用途 |
 | --- | --- |
@@ -101,8 +101,6 @@ codex mcp add seeulair --url https://visit.seeulair.com/mcp
 | `list_panoramas` | 360° 環景圖列表，依區域或樓層分組，附直接開啟的網址與檢視方法 |
 | `get_vr_guide` | VR 語音導覽：每段走過的環景、介紹的地點、旁白，附可以直接聽的播放頁 |
 | `list_exhibition_events` | 活動行程（講座、導覽、工作坊），時間以場館時區顯示 |
-| `list_faq_questions` | 主辦單位整理的常見問題（只有題目） |
-| `ask_ai_guide` | 問場域自己的 AI 導覽，答案來自主辦單位的知識庫 |
 
 第一次用，貼這句就好，AI 會先問你想看什麼：
 
@@ -134,23 +132,22 @@ AI 會給你直接開啟某張環景圖的網址，用手機或電腦的瀏覽�
 ## 3. 資料處理與權限
 
 1. MCP 提供的是場域資料查詢工具，沒有報名、購票、聯絡主辦單位與店家或修改場域資料的工具。
-2. 查詢場域與 AI 導覽的問題會送到 Seeulair 訪客服務。`ask_ai_guide` 會由服務端使用 AWS Bedrock 產生回答；問題文字因此會交由服務及其 Bedrock 處理流程處理。
+2. 查詢內容會送到 Seeulair 訪客服務。`list_exhibits` 用關鍵字找到的地點太少時，服務端會把搜尋文字送到 AWS Bedrock 的知識庫，找語意相近的地點。
 3. 查詢結果會回到你使用的 AI 工具，並由該工具依其資料處理方式提供模型回覆。
 4. 記錄、保留期限、Bedrock 資料處理條件及其他資料控制，請以[隱私政策](https://support.seeulair.com/article?subject=6)及服務端現行設定為準。本文件不對尚未獨立驗證的保存、訓練或刪除行為作保證。
 
 ## 4. 連不上？
 
-最常見的三個原因：
+最常見的兩個原因：
 
 1. **`/mcp` 看不到工具** —— 多半是 Claude Code 的資料夾 scope 問題，見 [設定你的 AI 工具](#1-設定你的-ai-工具) 的 scope 警告。
 2. **查不到某個場域** —— 網址打錯、場域還沒上架，或主辦設了驗票／限現場參觀。
-3. **AI 導覽回「稍後再試」** —— AI 導覽額度是整個服務每分鐘最多 8 次、同一位使用者最多 4 次，等一分鐘再問；其他工具不受影響。
 
 完整除錯與一行自檢指令 → [疑難排解](docs/troubleshooting.md)
 
 ## 5. 用 Skill 協助查詢
 
-完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[逛場域 Skill](skills/README.md)。Skill 會引導 AI 從網址取出場域代碼、先核對開放期間，再查地點、活動或問 AI 導覽，並分清楚哪些是主辦單位資料、哪些是推測。
+完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[逛場域 Skill](skills/README.md)。Skill 會引導 AI 從網址取出場域代碼、先核對開放期間，再查地點、路線或活動，並分清楚哪些是主辦單位資料、哪些是推測。
 
 ## 6. 問題回報
 

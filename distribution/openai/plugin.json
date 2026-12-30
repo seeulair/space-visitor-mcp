@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "seeulair-visitor",
-  "version": "1.0.1",
-  "description": "Explore public venues on Seeulair Space: find places, view panoramas and floor plans, check events, and ask the venue's AI guide.",
+  "version": "1.0.2",
+  "description": "Explore public venues on Seeulair Space: find places, view panoramas and floor plans, get walking directions, and check events.",
   "author": {
     "name": "King One Interactive",
     "url": "https://seeulair.com"
@@ -16,8 +16,8 @@
       "onboardingSkill": "./skills/seeulair-visitor/SKILL.md",
       "interface": {
         "displayName": "Seeulair",
-        "shortDescription": "Explore venues, places, panoramas, events, and AI guides.",
-        "longDescription": "Use a Seeulair Space venue URL to find places, locate them on the floor plan, open 360° panoramas, check event schedules, or ask that venue's AI guide.",
+        "shortDescription": "Explore venues, places, panoramas, and events.",
+        "longDescription": "Use a Seeulair Space venue URL to find places, locate them on the floor plan, open 360° panoramas, get walking directions, or check event schedules.",
         "developerName": "King One Interactive",
         "category": "Lifestyle",
         "capabilities": ["Read"],

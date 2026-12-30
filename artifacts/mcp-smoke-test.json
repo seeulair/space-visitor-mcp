@@ -7,17 +7,15 @@
       "passed": true
     },
     {
-      "name": "exactly eight tools listed",
+      "name": "exactly seven tools listed",
       "passed": true,
       "tools": [
-        "ask_ai_guide",
         "get_exhibit",
         "get_exhibition",
         "get_route",
         "get_vr_guide",
         "list_exhibition_events",
         "list_exhibits",
-        "list_faq_questions",
         "list_panoramas"
       ]
     },
@@ -26,7 +24,7 @@
       "passed": true
     },
     {
-      "name": "all eight tools invoked",
+      "name": "all seven tools invoked",
       "passed": true
     },
     {
@@ -35,11 +33,6 @@
     }
   ],
   "toolCalls": [
-    {
-      "name": "ask_ai_guide",
-      "passed": true,
-      "isError": false
-    },
     {
       "name": "get_exhibit",
       "passed": true,
@@ -67,11 +60,6 @@
     },
     {
       "name": "list_exhibits",
-      "passed": true,
-      "isError": false
-    },
-    {
-      "name": "list_faq_questions",
       "passed": true,
       "isError": false
     },
